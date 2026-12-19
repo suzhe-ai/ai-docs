@@ -1,0 +1,77 @@
+site_name: SuZhe AI Open Docs & Billing Field Guide
+site_url: https://suzhe-ai-docs.readthedocs.io/
+site_description: Open developer documentation, 2026 flagship AI pricing & break-even benchmarks, payment & region troubleshooting field guide, MCP server setup, and public read-only JSON APIs by SuZhe AI.
+site_author: SuZhe AI
+repo_name: suzhe-ai/ai-pricing-mcp
+repo_url: https://github.com/suzhe-ai/ai-pricing-mcp
+copyright: Copyright &copy; 2026 SuZhe AI. Documentation licensed under CC BY 4.0; code snippets licensed under MIT.
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: slate
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Overview: index.md
+  - 2026 Pricing Benchmark: pricing-benchmark-2026.md
+  - Payment & Error Field Guide: payment-errors-field-guide.md
+  - MCP Server Guide: mcp-server-guide.md
+  - Live JSON APIs: live-json-apis.md
+  - 中文速查手册: zh-guide.md
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://suzhe.ai
+      name: SuZhe AI Main Site
+    - icon: fontawesome/brands/github
+      link: https://github.com/suzhe-ai
+      name: SuZhe AI on GitHub
+    - icon: fontawesome/solid/chart-line
+      link: https://suzhe-ai.github.io/ai-pricing-index/
+      name: Open AI Pricing Index (CC BY 4.0)
+    - icon: fontawesome/solid/heart-pulse
+      link: https://suzhe.ai/en/ai-status
+      name: Live AI Service Status Radar
