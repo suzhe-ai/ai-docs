@@ -1,10 +1,10 @@
-# `@suzhe-ai/ai-pricing-mcp` v1.1.0 — MCP Server Guide
+# `@suzhe-ai/ai-pricing-mcp` v1.3.0 — MCP Server Guide
 
-**Package:** `@suzhe-ai/ai-pricing-mcp` · **Version:** `1.1.0` · **MCP Registry ID:** `io.github.suzhe-ai/ai-pricing-mcp`  
-**Repository:** [github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp) · **Glama Listing:** [glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp)  
+**Package:** `@suzhe-ai/ai-pricing-mcp` · **Version:** `1.3.0` · **MCP Registry ID:** [`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)  
+**Remote Endpoint:** `https://suzhe.ai/mcp` (Streamable HTTP, zero-auth) · **Repository:** [github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp) · **Glama Listing:** [glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp)  
 **Interactive Config Builder:** [suzhe.ai/en/mcp-config-generator](https://suzhe.ai/en/mcp-config-generator)
 
-`@suzhe-ai/ai-pricing-mcp` is a **zero-dependency, 100% read-only Model Context Protocol (MCP)** stdio server built on Node.js (`>= 18`). It lets coding agents compare 2026 subscription vs. raw API burn, check 15-minute OpenAI/Anthropic/Cursor/Gemini/Grok/Stripe health telemetry, and query live Schema.org stock without API keys or disk writes.
+`@suzhe-ai/ai-pricing-mcp` (`v1.3.0`) is a **zero-dependency, 100% read-only Model Context Protocol (MCP)** server available as both a **zero-install remote Streamable HTTP endpoint (`https://suzhe.ai/mcp`)** and a local Node.js (`>= 18`) `stdio` server. It lets coding agents compare 2026–2027 subscription tiers (including **ChatGPT Pro 50X** via the `pro50x` preset) vs. raw API burn, check 15-minute OpenAI/Anthropic/Cursor/Gemini/Grok/Stripe health telemetry, query live Schema.org stock, and diagnose **10 live payment, eligibility, verification, and Codex 429 error codes** without API keys or disk writes.
 
 ---
 
@@ -118,34 +118,53 @@ Need a customized snippet for your IDE or proxy environment? Use the web generat
 
 ---
 
-## 3. Read-Only MCP Tool Contract (JSON-RPC 2.0 / `stdio`)
+## 3. Read-Only MCP Tool Contract (v1.3.0 · JSON-RPC 2.0 / Remote HTTP & `stdio`)
 
-Protocol version: `2024-11-05` · Capabilities: `{ "tools": {} }`
+Protocol version: `2024-11-05` · Capabilities: `{ "tools": { "listChanged": false } }` · Server version: `1.3.0`
 
 ### Tool 1: `compare_ai_plans`
 
-Estimates monthly pay-as-you-go API token burn against official retail tiers and live direct-to-account pricing.
+Estimates December 2026 monthly pay-as-you-go API token burn against official retail tiers across **GPT-6.3 Astra**, **GPT-Live-1.2**, **Gemini Helium** (`-40%` output tokens & `50%` off Batch), **Gemini 4 Carbon**, and **Claude 4.5** — now including the **`pro50x`** heavy parallel-agent preset (`$500/mo` ChatGPT Pro 50X) and **`helium_batch`**.
 
 - **Arguments:**
-  - `workload` (`string`, required): enum `["daily", "code", "deep", "video"]`
-  - `daily_tasks` (`number`, required): integer `1..500`
-- **Sample Response Payload:**
+  - `workload` (`string`, optional): enum `["daily", "code", "deep", "pro50x", "video", "helium_batch"]`
+  - `daily_tasks` (`number`, optional): integer `1..1000`
+  - `input_tokens` (`number`, optional): custom average input tokens per task (`10..1000000`)
+  - `output_tokens` (`number`, optional): custom average output tokens per task (`10..500000`)
+- **Sample Response Payload (`workload: "pro50x"`, `daily_tasks: 300` on `https://suzhe.ai/mcp`):**
 
 ```json
 {
-  "workload": "code",
-  "daily_tasks": 120,
-  "estimated_monthly_tokens_million": 42.84,
-  "estimated_raw_api_usd": 232.2,
-  "official_retail_usd": 200,
-  "recommended_sku": "gpt_pro_5x_660",
-  "suzhe_direct_cny": 675,
-  "suzhe_direct_est_usd": 93.15,
-  "estimated_savings_pct": 60,
-  "interactive_calculator": "https://suzhe.ai/en/ai-cost-calculator#m=code&n=120&c=USD",
-  "live_store": "https://suzhe.ai/store"
+  "workload": "pro50x",
+  "daily_tasks": 300,
+  "monthly_input_million_tokens": 126.0,
+  "monthly_output_million_tokens": 28.8,
+  "models": [
+    {
+      "model": "GPT-6.3 Astra",
+      "monthly_api_usd": 2160.0,
+      "official_plan": "ChatGPT Plus ($20/mo) / Pro 20X ($200/mo) / Pro 50X ($500/mo)",
+      "cheaper_option": "subscription"
+    },
+    {
+      "model": "Gemini Helium (Flex/Batch 50% off)",
+      "monthly_api_usd": 159.3,
+      "official_plan": "Google AI Pro ($19.99/mo)",
+      "cheaper_option": "subscription"
+    },
+    {
+      "model": "Claude Sonnet 4.5",
+      "monthly_api_usd": 810.0,
+      "official_plan": "Claude Pro ($20/mo)",
+      "cheaper_option": "subscription"
+    }
+  ],
+  "interactive_token_counter": "https://suzhe.ai/en/token-counter",
+  "open_benchmark_dataset": "https://suzhe-ai.github.io/ai-pricing-index/"
 }
 ```
+
+See [ChatGPT Pro 50X & 10 Error Codes](chatgpt-pro-50x-and-errors.md) for the complete `pro50x` break-even matrix.
 
 ### Tool 2: `check_ai_service_status`
 
@@ -178,8 +197,17 @@ Queries `https://suzhe.ai/ai-status.json` for 15-minute operational status, late
 Queries `https://suzhe.ai/ai-catalog.json` (Schema.org `OfferCatalog`) and returns real-time pricing and stock status.
 
 - **Arguments:**
-  - `query` (`string`, optional): case-insensitive keyword filter (`chatgpt`, `veo3`, `gemini`, `grok`, `codex`)
+  - `query` (`string`, optional): case-insensitive keyword filter (`chatgpt`, `claude`, `gemini`, `grok`, `codex`, `veo3`)
   - `in_stock_only` (`boolean`, optional): return only `InStock` SKUs
+
+### Tool 4: `diagnose_ai_payment_error` *(v1.3.0 · 10 Live Error Codes)*
+
+Diagnoses Stripe, Google Payments/AI Pro, OpenAI/Codex CLI, Anthropic Claude, and Cursor IDE errors with structured root causes, safe step-by-step remediation, and canonical guide URLs.
+
+- **Arguments:**
+  - `error_type` (`string`, optional): one of `card_not_supported`, `gemini_not_eligible`, `openai_phone_verification`, `chatgpt_unusual_activity`, `codex_429`, `claude_disabled`, `cursor_trial_limit`, `stripe_zip_declined`, `google_region_lock`, `openai_billing_limit`
+  - `error_message` (`string`, optional): verbatim error text for automatic classification
+- **Full 10-Code Reference:** [ChatGPT Pro 50X & 10 Error Codes](chatgpt-pro-50x-and-errors.md#2-all-10-live-mcp-v130-error-codes-diagnose_ai_payment_error)
 
 ---
 
@@ -188,10 +216,10 @@ Queries `https://suzhe.ai/ai-catalog.json` (Schema.org `OfferCatalog`) and retur
 - **Zero third-party npm packages** — uses only Node.js built-in `node:readline` and native `fetch`.
 - **100% read-only** — performs only unauthenticated HTTPS `GET` requests to public JSON files on `suzhe.ai`.
 - **Zero local state** — no credentials, no environment secrets, no telemetry, and no writes to local disk.
-- **Offline fallback** — `compare_ai_plans` works even without outbound network access.
+- **Offline fallback** — `compare_ai_plans` and `diagnose_ai_payment_error` work without outbound network access.
 
 ---
 
 ## 中文配置说明
 
-`@suzhe-ai/ai-pricing-mcp`（`v1.1.0`）是零第三方依赖的只读 MCP 服务，支持在 Claude Code、Cursor、Windsurf 与 Google Antigravity 中直接查询 2026 订阅与 API 账单对比、六大 AI 服务 15 分钟健康状态以及实时商品库存。需要按客户端一键生成配置代码，可直接打开 [MCP 配置生成器](https://suzhe.ai/en/mcp-config-generator) 或阅读 [公开 JSON 接口文档](live-json-apis.md)。
+`@suzhe-ai/ai-pricing-mcp`（`v1.3.0`，远程免安装端点 `https://suzhe.ai/mcp`）是零第三方依赖的只读 MCP 服务，支持在 Claude Code、Cursor、Windsurf 与 Google Antigravity 中直接查询 2026–2027 订阅与 API 账单对比（含 **ChatGPT Pro 50X** `pro50x` 与 `helium_batch` 预设）、六大 AI 服务 15 分钟健康状态、实时商品库存以及 **10 大支付/资格/风控/429 报错诊断**。需要按客户端一键生成配置代码，可直接打开 [MCP 配置生成器](https://suzhe.ai/en/mcp-config-generator) 或阅读 [ChatGPT Pro 50X 与 10 大报错速查](chatgpt-pro-50x-and-errors.md)。
