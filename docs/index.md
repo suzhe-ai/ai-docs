@@ -22,6 +22,10 @@ All benchmark data in this hub is published under **CC BY 4.0**, and all client 
 | ChatGPT Pro 50X Benchmark | [suzhe.ai/en/chatgpt-pro-50x](https://suzhe.ai/en/chatgpt-pro-50x) | `$500/mo` Pro 50X parallel Codex Persistent pool vs. raw flagship API break-even guide |
 | Remote Streamable HTTP MCP | [suzhe.ai/mcp](https://suzhe.ai/mcp) | Zero-install read-only MCP endpoint (`compare_ai_plans`, status, catalog, 23-code triage & cache ROI) |
 | 1-Second Payment Error Fixer | [suzhe.ai/en/ai-payment-fixer](https://suzhe.ai/en/ai-payment-fixer) | Instant root-cause routing for Stripe declines, 3DS failures, Cloudflare 1020, and regional locks |
+| ChatGPT Plus / Pro Direct Recharge (ZH) | [suzhe.ai/gpt](https://suzhe.ai/gpt) | Passwordless direct recharge for your own OpenAI account with Alipay/WeChat/USDT and full history retention |
+| ChatGPT Plus Solo Subscription Guide (EN) | [suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus) | Official ChatGPT Plus solo subscription onboarding, GPT-6.3 Astra quota details, and billing troubleshooting |
+| No-Credit-Card AI Subscription Guide | [suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai) | Compliant AI subscription activation options when international Visa/Mastercard billing is unavailable |
+| ChatGPT Russia Payment & Regional Workarounds (RU) | [suzhe.ai/ru/chatgpt-russia-payment](https://suzhe.ai/ru/chatgpt-russia-payment) | Russian-language guide for bypassing card blocks and activating official ChatGPT Plus safely |
 
 ## Documentation Map
 

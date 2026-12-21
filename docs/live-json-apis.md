@@ -133,6 +133,17 @@ suzhe-ai qa --lang en
 
 ---
 
+## 7. Direct Subscription & Regional Payment Guides
+
+For end-user onboarding and cross-border billing recovery paired with the live catalog endpoints above:
+
+- **ChatGPT Plus / Pro Passwordless Direct Recharge (ZH):** [suzhe.ai/gpt](https://suzhe.ai/gpt)
+- **ChatGPT Plus Official Solo Subscription Guide (EN):** [suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus)
+- **No-Credit-Card AI Activation Path:** [suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai)
+- **ChatGPT Russia Payment & Billing Guide (RU):** [suzhe.ai/ru/chatgpt-russia-payment](https://suzhe.ai/ru/chatgpt-russia-payment)
+
+---
+
 ## 中文接口说明
 
 上述 4 个端点均为免鉴权、公开只读的 `HTTPS GET` 接口，无 Cookie 或 Token 门槛，适合直接接入监控脚本、CI 巡检、内部运维看板或 AI Agent 工具链。生产调用建议设置 `10–15s` 超时，并遵守合理的轮询频率（状态接口每 15 分钟更新一次，无需秒级高频拉取）。

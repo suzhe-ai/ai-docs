@@ -1,5 +1,5 @@
 site_name: SuZhe AI Open Docs & Billing Field Guide
-site_url: https://suzhe-ai-docs.readthedocs.io/
+site_url: https://suzhe-ai-docs.readthedocs.io/en/latest/
 site_description: Open developer documentation, 2026 flagship AI pricing & break-even benchmarks, payment & region troubleshooting field guide, MCP server setup, and public read-only JSON APIs by SuZhe AI.
 site_author: SuZhe AI
 repo_name: suzhe-ai/ai-pricing-mcp
