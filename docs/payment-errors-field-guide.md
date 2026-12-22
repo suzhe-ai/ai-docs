@@ -18,7 +18,8 @@ OpenAI, Anthropic, and Cursor process card checkouts through Stripe Radar with s
 | `Postal code / Billing address mismatch` | AVS check failed against card issuer records | Enter the exact ZIP/postal code registered with the issuing bank rather than a proxy city |
 
 - Detailed Stripe code breakdown: [Stripe Card Declined on AI Checkout Guide](https://suzhe.ai/en/stripe-card-declined-ai)
-- Card-free local payment paths (Alipay / WeChat Pay / USDT BEP20): [Subscribe Without a Foreign Credit Card](https://suzhe.ai/en/no-credit-card-ai)
+- US Virtual Card (`Privacy` / `Wise` / `Revolut`) Pre-3DS `"result":"blocked"` & 10%–20% FX Buffer vs. Direct Session Top-Up + Dec 23 `GPT-5.6 Sol` Migration: [US VCC & Sol Migration Field Guide](us-vcc-decline-sol-retirement-2026.md)
+- Passwordless Solo Account Direct Top-Up (Plus `¥119` / Pro 10X `¥675` / Pro 20X `¥1,070`, SuZhe AI operating stably for 1 year): [suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=payment_guide&utm_campaign=us_slot5_20261222) · [English ChatGPT Plus Guide](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=payment_guide&utm_campaign=us_slot5_20261222)
 
 ---
 
