@@ -1,0 +1,138 @@
+name: IndexNow Push (ReadTheDocs Subpath)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    env:
+      INDEXNOW_KEY: "3e5872720b74a5c41c413c55f82568cc"
+      SITE_HOST: "suzhe-ai-docs.readthedocs.io"
+      KEY_LOCATION: "https://suzhe-ai-docs.readthedocs.io/en/latest/3e5872720b74a5c41c413c55f82568cc.txt"
+      SITEMAP_URL: "https://suzhe-ai-docs.readthedocs.io/en/latest/sitemap.xml"
+      RTD_BUILDS_API: "https://app.readthedocs.org/api/v3/projects/suzhe-ai-docs/builds/?limit=1"
+    steps:
+      - name: Wait for ReadTheDocs build and key file availability
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.request
+
+          target_sha = os.environ.get("GITHUB_SHA", "")
+          builds_api = os.environ["RTD_BUILDS_API"]
+          key_url = os.environ["KEY_LOCATION"]
+          expected_key = os.environ["INDEXNOW_KEY"]
+
+          deadline = time.time() + 240
+          build_ready = False
+          while time.time() < deadline:
+              try:
+                  with urllib.request.urlopen(builds_api, timeout=15) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  latest = (data.get("results") or [{}])[0]
+                  state = (latest.get("state") or {}).get("code")
+                  commit = latest.get("commit") or ""
+                  success = latest.get("success")
+                  print(f"RTD latest build commit={commit[:8]} state={state} success={success}")
+                  if (not target_sha or commit.startswith(target_sha[:8])) and state == "finished" and success:
+                      build_ready = True
+                      break
+              except Exception as exc:
+                  print(f"Poll RTD API error: {exc}")
+              time.sleep(10)
+
+          if not build_ready:
+              print("Warning: RTD build poll timed out; checking key file directly.")
+
+          for attempt in range(12):
+              try:
+                  with urllib.request.urlopen(key_url, timeout=15) as resp:
+                      body = resp.read().decode("utf-8").strip()
+                      if resp.status == 200 and body == expected_key:
+                          print(f"Verified keyLocation HTTP 200: {key_url}")
+                          break
+              except Exception as exc:
+                  print(f"Key check attempt {attempt + 1} failed: {exc}")
+              time.sleep(10)
+          else:
+              raise SystemExit(f"Key file not live at {key_url}")
+          PY
+
+      - name: Submit URLs to Yandex and Bing IndexNow
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          host = os.environ["SITE_HOST"]
+          key = os.environ["INDEXNOW_KEY"]
+          key_location = os.environ["KEY_LOCATION"]
+          sitemap_url = os.environ["SITEMAP_URL"]
+
+          fallback_urls = [
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/ru/chatgpt-russia-payment-astra-2026/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/ru/claude-56-vs-gpt-63-stripe-errors/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/fa/chatgpt-iran-usdt-bep20-guide-2026/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/api-pricing-dec-2026/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/pricing-benchmark-2026/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/error-codes-23-taxonomy/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/chatgpt-pro-50x-and-errors/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/payment-errors-field-guide/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/mcp-server-guide/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/live-json-apis/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/zh-guide/",
+          ]
+
+          urls = []
+          try:
+              with urllib.request.urlopen(sitemap_url, timeout=15) as resp:
+                  root = ET.fromstring(resp.read())
+              ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+              urls = [
+                  loc.text.strip()
+                  for loc in root.findall(".//sm:loc", ns)
+                  if loc.text and loc.text.strip().startswith("https://suzhe-ai-docs.readthedocs.io/en/latest/")
+              ]
+          except Exception as exc:
+              print(f"Sitemap parse fallback ({exc})")
+
+          if not urls:
+              urls = fallback_urls
+
+          payload = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": urls,
+          }).encode("utf-8")
+
+          endpoints = [
+              "https://yandex.com/indexnow",
+              "https://www.bing.com/indexnow",
+          ]
+          for ep in endpoints:
+              req = urllib.request.Request(
+                  ep,
+                  data=payload,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"IndexNow {ep} -> HTTP {resp.status} ({len(urls)} URLs)")
+                  if resp.status not in (200, 202):
+                      raise SystemExit(f"Unexpected status {resp.status} from {ep}")
+          PY

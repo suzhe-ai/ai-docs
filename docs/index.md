@@ -54,6 +54,9 @@ Read the dedicated engineering breakdown at **[Claude 5.6 vs. GPT-6.3 Astra](cla
 6. **[MCP Server Guide](mcp-server-guide.md)** — Setup for `@suzhe-ai/ai-pricing-mcp` & remote `https://suzhe.ai/mcp` across Claude Code, Cursor, Windsurf, and Google Antigravity.
 7. **[Live JSON APIs](live-json-apis.md)** — Unauthenticated read-only endpoints (`/ai-status.json`, `/ai-catalog.json`, `/ai-qa.json`, `/llms.txt`) with `curl` and Python stdlib clients.
 8. **[中文速查手册](zh-guide.md)** — 简体中文一站式速查：无海外信用卡官方合规原号直充、全球 AI 实时状态监测、免费在线 2FA TOTP 与多模型 Token 计费工具。
+9. **[Оплата ChatGPT из России и USDT BEP20 (RU)](ru/chatgpt-russia-payment-astra-2026.md)** — Русскоязычный гайд: 3-шаговый вывод USDT BEP20 (BSC), сравнение тарифов Plus / Pro 10X / Pro 20X с Plati и Oplatym, продление без передачи пароля (Article 9106926).
+10. **[Claude 5.6 vs GPT-6.3 Astra и ошибки Stripe (RU)](ru/claude-56-vs-gpt-63-stripe-errors.md)** — Сравнение экономики Claude Opus 5.6 и GPT-6.3 Astra (`272K` `2x` cliff), разбор 4 ошибок Claude 5.6 HTTP `400` и отказов Stripe.
+11. **[راهنمای خرید ChatGPT با تتر BEP20 (FA)](fa/chatgpt-iran-usdt-bep20-guide-2026.md)** — راهنمای فارسی برداشت USDT BEP20 (BSC) از نوبیتکس/ارزپلاس/تترلند، مقایسه Claude Opus 5.6 و GPT-6.3 Astra و فعال‌سازی بدون رمز عبور.
 
 ## CLI & Agent Integrations
 
