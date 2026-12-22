@@ -35,7 +35,7 @@ Google enforces **Google Payments Profile country** and **Play Store country** c
 - Open `pay.google.com` → **Settings** → confirm only one active country profile matches your supported billing region.
 - Verify regional availability first via [suzhe.ai/en/ai-region-checker](https://suzhe.ai/en/ai-region-checker).
 - Separate personal consumer Gmail subscriptions from managed Google Workspace domains.
-- Compare Google AI Pro & Veo 3 45K quota options: [Google AI Pro Pricing & Eligibility](https://suzhe.ai/en/gemini-pro-price).
+- Compare flagship AI subscriptions & API tiers: [2026 AI API Pricing & Plans](https://suzhe.ai/en/ai-api-pricing).
 
 ---
 
@@ -83,6 +83,6 @@ def backoff_seconds(attempt: int, retry_after: float | None = None, cap: float =
 | 高频报错现象 | 核心原因 | 推荐排查入口 |
 | --- | --- | --- |
 | Stripe 提示 `Your card was declined` | 发卡行拦截跨境循环扣款、BIN/IP 不一致或高频重试触发风控 | [AI 支付报错 1 秒诊断器](https://suzhe.ai/ai-payment-fixer) / [Stripe 拒付排障](https://suzhe.ai/stripe-card-declined-ai) |
-| Google AI Pro 提示地区不可用或账号不符合资格 | Google Payments 付款资料国家与当前网络/账号类型不一致 | [AI 地区兼容性检测](https://suzhe.ai/ai-region-checker) / [Gemini Pro 指南](https://suzhe.ai/gemini-pro-price) |
+| Google AI Pro 提示地区不可用或账号不符合资格 | Google Payments 付款资料国家与当前网络/账号类型不一致 | [AI 地区兼容性检测](https://suzhe.ai/ai-region-checker) / [Gemini 排障手册](https://suzhe.ai/aboutgemini) |
 | OpenAI / Codex 手机号验证失败或提示不支持 | 号段属 VoIP 虚拟运营商、地区不受支持或短时间请求过多 | [Codex 手机号验证说明](https://suzhe.ai/codex-sms) |
 | Codex / API 返回 `429` 限流 | 余额耗尽（`insufficient_quota`）、TPM 瞬时超限或 5 小时共用池耗尽 | 先查 [全球 AI 状态雷达](https://suzhe.ai/ai-status) 与 [Codex 额度指南](https://suzhe.ai/codex-credits-guide) |

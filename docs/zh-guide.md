@@ -12,7 +12,7 @@
 - **核心入口**：
   - 无海外信用卡开通总指南：[suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai)
   - 官方稳定原号直充说明：[suzhe.ai/official-ai-recharge](https://suzhe.ai/official-ai-recharge)
-  - 实时现货商城与全部目录：[suzhe.ai/store](https://suzhe.ai/store) · [suzhe.ai/catalog](https://suzhe.ai/catalog)
+  - 实时现货直充与全部目录：[suzhe.ai/gpt（ChatGPT 原号直充）](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=zh_guide&utm_campaign=claude56_day1) · [suzhe.ai/catalog](https://suzhe.ai/catalog)
   - 支付与地区报错 1 秒诊断器：[suzhe.ai/ai-payment-fixer](https://suzhe.ai/ai-payment-fixer)
   - 全球地区兼容性与支付方式速查：[suzhe.ai/ai-region-checker](https://suzhe.ai/ai-region-checker)
 
@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | 日常问答、文档处理、轻度编码与全双工视频 | **ChatGPT Plus（1 个月）** | 默认解锁 **GPT-6.3 Astra** 与 **GPT-Live-1.2** 全双工视频；见 [GPT-Live-1.2 说明](https://suzhe.ai/gpt-live-1-2) |
 | 全天重度 Codex CLI / 持久任务与深度推理 | **ChatGPT Pro 10X / 20X** | 独立大额度共用池，避免高频 429 限流；见 [GPT-6.3 Astra 与 Pro 指南](https://suzhe.ai/gpt-6-3-astra) |
-| 长上下文文档、Workspace 与 Gemini 生态 | **Google AI Pro / Veo 3 45K** | 区分个人 Gmail 与 Workspace 区域资格；见 [Gemini Pro 指南](https://suzhe.ai/gemini-pro-price) 与 [Veo 3 45K 指南](https://suzhe.ai/veo3-google-flow) |
+| 长上下文文档、Workspace 与 Gemini 生态 | **Google AI Pro / Veo 3 45K** | 区分个人 Gmail 与 Workspace 区域资格；见 [2026 API 与订阅基准](https://suzhe.ai/ai-api-pricing) 与 [Veo 3 45K 指南](https://suzhe.ai/veo3-google-flow) |
 | 订阅与按量 API 精准算账 | **Gemini Helium + 包月组合** | 交互式对比 6 款旗舰模型月账单；见 [2026 定价基准](pricing-benchmark-2026.md) |
 
 > 提示：ChatGPT 订阅类 CDK 提供 30 天（1 个月）质保，若遇掉订阅按剩余天数退差价（封号不保）。实时价格与现货状态以 [实时目录](https://suzhe.ai/catalog) 或 [`/ai-catalog.json`](https://suzhe.ai/ai-catalog.json) 为准。

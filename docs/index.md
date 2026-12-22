@@ -17,7 +17,7 @@ All benchmark data in this hub is published under **CC BY 4.0**, and all client 
 | Live AI Service Status Radar | [suzhe.ai/en/ai-status](https://suzhe.ai/en/ai-status) | 15-minute synthetic uptime, latency (`ms`), and incidents for OpenAI, Anthropic, Cursor, Gemini, Grok, and Stripe |
 | Bilingual Structured Q&A Feed | [suzhe.ai/ai-qa.json](https://suzhe.ai/ai-qa.json) | Machine-readable Schema.org `FAQPage` JSON feed (EN & ZH-CN) |
 | Open AI Pricing Index (CC BY 4.0) | [suzhe-ai.github.io/ai-pricing-index/](https://suzhe-ai.github.io/ai-pricing-index/) | Neutral open-data benchmark mirror with CSV/JSON exports |
-| 23-Error Codes Open Reference | [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/) | Searchable 23-code diagnostic matrix & JSON taxonomy across 6 AI ecosystems |
+| 27-Error Codes Open Reference | [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/) | Searchable 27-code diagnostic matrix & JSON taxonomy across 6 AI ecosystems |
 | Subscription vs API Calculator | [suzhe.ai/en/ai-cost-calculator](https://suzhe.ai/en/ai-cost-calculator) | Interactive monthly break-even simulator for Plus, Pro 10X/20X/50X, Gemini Pro, and Veo 3 |
 | ChatGPT Pro 50X Benchmark | [suzhe.ai/en/chatgpt-pro-50x](https://suzhe.ai/en/chatgpt-pro-50x) | `$500/mo` Pro 50X parallel Codex Persistent pool vs. raw flagship API break-even guide |
 | Remote Streamable HTTP MCP | [suzhe.ai/mcp](https://suzhe.ai/mcp) | Zero-install read-only MCP endpoint `v1.5.0` (`compare_ai_plans` 17 models, status, catalog, 27-code triage & cache ROI) |
@@ -54,9 +54,9 @@ Read the dedicated engineering breakdown at **[Claude 5.6 vs. GPT-6.3 Astra](cla
 6. **[MCP Server Guide](mcp-server-guide.md)** — Setup for `@suzhe-ai/ai-pricing-mcp` & remote `https://suzhe.ai/mcp` across Claude Code, Cursor, Windsurf, and Google Antigravity.
 7. **[Live JSON APIs](live-json-apis.md)** — Unauthenticated read-only endpoints (`/ai-status.json`, `/ai-catalog.json`, `/ai-qa.json`, `/llms.txt`) with `curl` and Python stdlib clients.
 8. **[中文速查手册](zh-guide.md)** — 简体中文一站式速查：无海外信用卡官方合规原号直充、全球 AI 实时状态监测、免费在线 2FA TOTP 与多模型 Token 计费工具。
-9. **[Оплата ChatGPT из России и USDT BEP20 (RU)](ru/chatgpt-russia-payment-astra-2026.md)** — Русскоязычный гайд: 3-шаговый вывод USDT BEP20 (BSC), сравнение тарифов Plus / Pro 10X / Pro 20X с Plati и Oplatym, продление без передачи пароля (Article 9106926).
+9. **[Оплата ChatGPT из России и USDT BEP20 (RU)](ru/chatgpt-russia-payment-astra-2026.md)** — Русскоязычный гайд: 3-шаговый чек-лист против таймаута (`~1.68` мин подтверждения USDT BEP20 BSC), сравнение **Pro 10X (`¥675`) / Pro 20X (`¥1,070`)** с наценкой **`$205–$255+`**, продление без передачи пароля (Article 9106926).
 10. **[Claude 5.6 vs GPT-6.3 Astra и ошибки Stripe (RU)](ru/claude-56-vs-gpt-63-stripe-errors.md)** — Сравнение экономики Claude Opus 5.6 и GPT-6.3 Astra (`272K` `2x` cliff), разбор 4 ошибок Claude 5.6 HTTP `400` и отказов Stripe.
-11. **[راهنمای خرید ChatGPT با تتر BEP20 (FA)](fa/chatgpt-iran-usdt-bep20-guide-2026.md)** — راهنمای فارسی برداشت USDT BEP20 (BSC) از نوبیتکس/ارزپلاس/تترلند، مقایسه Claude Opus 5.6 و GPT-6.3 Astra و فعال‌سازی بدون رمز عبور.
+11. **[راهنمای خرید ChatGPT با تتر BEP20 (FA)](fa/chatgpt-iran-usdt-bep20-guide-2026.md)** — راهنمای فارسی پیش‌بررسی ضد انقضای USDT BEP20 (BSC، تأیید `1.68` دقیقه) از نوبیتکس/ارزپلاس/تترلند، مقایسه Pro 10X (`¥675`) / Pro 20X (`¥1,070`) با نرخ `$205–$255+` واسطه‌ها و فعال‌سازی بدون رمز عبور.
 
 ## CLI & Agent Integrations
 
