@@ -32,12 +32,14 @@ jobs:
           builds_api = os.environ["RTD_BUILDS_API"]
           key_url = os.environ["KEY_LOCATION"]
           expected_key = os.environ["INDEXNOW_KEY"]
+          headers = {"User-Agent": "Mozilla/5.0 (compatible; SuZheAI-IndexNow/1.0)"}
 
           deadline = time.time() + 240
           build_ready = False
           while time.time() < deadline:
               try:
-                  with urllib.request.urlopen(builds_api, timeout=15) as resp:
+                  req = urllib.request.Request(builds_api, headers=headers)
+                  with urllib.request.urlopen(req, timeout=15) as resp:
                       data = json.loads(resp.read().decode("utf-8"))
                   latest = (data.get("results") or [{}])[0]
                   state = (latest.get("state") or {}).get("code")
@@ -56,7 +58,8 @@ jobs:
 
           for attempt in range(12):
               try:
-                  with urllib.request.urlopen(key_url, timeout=15) as resp:
+                  req = urllib.request.Request(key_url, headers=headers)
+                  with urllib.request.urlopen(req, timeout=15) as resp:
                       body = resp.read().decode("utf-8").strip()
                       if resp.status == 200 and body == expected_key:
                           print(f"Verified keyLocation HTTP 200: {key_url}")
@@ -80,6 +83,7 @@ jobs:
           key = os.environ["INDEXNOW_KEY"]
           key_location = os.environ["KEY_LOCATION"]
           sitemap_url = os.environ["SITEMAP_URL"]
+          headers = {"User-Agent": "Mozilla/5.0 (compatible; SuZheAI-IndexNow/1.0)"}
 
           fallback_urls = [
               "https://suzhe-ai-docs.readthedocs.io/en/latest/",
@@ -99,7 +103,8 @@ jobs:
 
           urls = []
           try:
-              with urllib.request.urlopen(sitemap_url, timeout=15) as resp:
+              req = urllib.request.Request(sitemap_url, headers=headers)
+              with urllib.request.urlopen(req, timeout=15) as resp:
                   root = ET.fromstring(resp.read())
               ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
               urls = [
