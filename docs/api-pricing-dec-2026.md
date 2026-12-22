@@ -1,9 +1,9 @@
 # December 2026 Authoritative AI API Pricing & Prompt Cache Economics
 
-**Verified Revision:** `2026-12-20` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
-**Canonical Interactive Tools:** [AI API Pricing & Batch Calculator](https://suzhe.ai/en/ai-api-pricing) · [Claude 5 vs. GPT-6 vs. Gemini 4](https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4) · [Context Window & Cache ROI Calculator](https://suzhe.ai/en/ai-context-window-calculator) · [Open AI Pricing Index (CC BY 4.0)](https://suzhe-ai.github.io/ai-pricing-index/)
+**Verified Revision:** `2026-12-22` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
+**Canonical Interactive Tools:** [AI API Pricing & Batch Calculator](https://suzhe.ai/en/ai-api-pricing) · [Claude 5.6 vs. GPT-6.3 Astra](claude-5-6-vs-gpt-6-3-astra.md) · [Claude 5 vs. GPT-6 vs. Gemini 4](https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4) · [Context Window & Cache ROI Calculator](https://suzhe.ai/en/ai-context-window-calculator) · [Open AI Pricing Index (CC BY 4.0)](https://suzhe-ai.github.io/ai-pricing-index/)
 
-This engineering reference consolidates verified **December 20, 2026** metered API rates across **OpenAI GPT-6**, **Anthropic Claude 5**, **Google Gemini 4**, and **xAI Grok Build**, along with exact breakeven formulas for **272K long-context cliffs**, **Anthropic `1.25x` prompt cache writes (`21.74%` breakeven)**, **US-only `inference_geo` (`1.1x`)**, **Gemini Helium `-40%` thinking output & 50% Batch**, and the scheduled **January 1, 2027 `Gemini 3.8 Flash` 2x rate hike**.
+This engineering reference consolidates verified **December 22, 2026** metered API rates across **OpenAI GPT-6**, **Anthropic Claude 5.6 & 5.5**, **Google Gemini 4**, and **xAI Grok Build**, along with exact breakeven formulas for **272K long-context cliffs**, **Anthropic `1.25x` prompt cache writes (`21.74%` breakeven)**, **US-only `inference_geo` (`1.1x`)**, **Gemini Helium `-40%` thinking output & 50% Batch**, and the scheduled **January 1, 2027 `Gemini 3.8 Flash` 2x rate hike**.
 
 ---
 
@@ -15,6 +15,8 @@ This engineering reference consolidates verified **December 20, 2026** metered A
 | **OpenAI GPT-6.2 Sol** | `$2.00` | `$0.10` (`-95%`) | `$10.00` | `$1.00 / $5.00` | Balanced daily engineering & agent routing workhorse |
 | **OpenAI GPT-6.1 Terra** | `$1.00` | `$0.10` (`-90%`) | `$5.00` | `$0.50 / $2.50` | Fast structured extraction, tool validation, and low-latency triage |
 | **OpenAI GPT-6 Luna** | `$0.10` | `$0.01` (`-90%`) | `$0.50` | `$0.05 / $0.25` | High-volume classification, routing pre-filters, and bulk tagging |
+| **Anthropic Claude Opus 5.6** | `$4.00` | `$0.40` (`-90%`) | `$20.00` | `$2.00 / $10.00` | **AA v5.1: 65**; Holiday `2x` bump (Dec 21–Jan 3); `1.25x` write (`21.74%` breakeven); `1.1x` US geo |
+| **Anthropic Claude Sonnet 5.6** | `$2.00` | `$0.20` (`-90%`) | `$10.00` | `$1.00 / $5.00` | Free-tier default; **mandatory thinking**; denser tool calls (`~10%` higher spend at default `effort`) |
 | **Anthropic Claude Fable 5.2** | `$8.00` | `$0.80` (`-90%`) | `$40.00` | `$4.00 / $20.00` | Flagship Claude 5 tier; **`1.25x` cache write (`21.74%` breakeven)**; **`1.1x` US `inference_geo`** |
 | **Anthropic Claude Opus 5.5** | `$4.00` | `$0.40` (`-90%`) | `$20.00` | `$2.00 / $10.00` | **73% lower** than legacy Opus 4.5 (`$15/$75`); `1.25x` cache write; `1.1x` US `inference_geo` |
 | **Anthropic Claude Sonnet 5.5** | `$2.00` | `$0.20` (`-90%`) | `$10.00` | `$1.00 / $5.00` | **33% lower** than legacy Sonnet 4.5 (`$3/$15`); primary Claude Code workhorse |
@@ -125,3 +127,11 @@ Explore live side-by-side benchmarks and datasets across the SuZhe AI open netwo
 - **Anthropic Claude 5**：`Fable 5.2` `$8/$40`、`Opus 5.5` `$4/$20`（较 4.5 降 73%）、`Sonnet 5.5` `$2/$10`（降 33%）、`Haiku 5.5` `$0.10/$0.50`；缓存写入 `1.25x`、读取 `0.10x`，**命中率低于 `21.74%` 开启缓存反亏**；纯美区 `inference_geo` 需乘以 **`1.1x`**。
 - **Google Gemini 4**：`Carbon` `$4/$20`、`Neon` `$3/$15`、`Helium` `$1.50/$7.50`（默认少吐超 `40%` 思考输出 Token，Batch 5 折 `$0.75/$3.75`）；**`Gemini 3.8 Flash` 将于 2027 年 1 月 1 日翻倍至 `$1.50/$7.50`**。
 - **xAI Grok**：`Grok Build API` `$3/$15`（Batch `$1.50/$7.50`）。中文交互计算器请访问 [suzhe.ai/ai-api-pricing](https://suzhe.ai/ai-api-pricing) 与 [中文开源计费站](https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html)。
+
+---
+
+## 5. Direct Subscription Anchors（苏哲AI 稳定运营 1 年）
+
+- **ChatGPT Plus / Pro 原号直充（ZH）**：[https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=api_pricing&utm_campaign=claude56_day1)（苏哲AI 稳定运营 1 年 · 现货 ChatGPT Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070，免密码直充原号）
+- **ChatGPT Plus Solo Guide (EN)**：[https://suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=api_pricing&utm_campaign=claude56_day1)
+- **No-Credit-Card AI Activation Guide**：[https://suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=readthedocs&utm_medium=api_pricing&utm_campaign=claude56_day1)

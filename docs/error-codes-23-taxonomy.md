@@ -1,9 +1,9 @@
-# Complete 23-Code AI Billing, Region, Auth & CLI Error Taxonomy
+# Complete 27-Code AI Billing, Claude 5.6 API, Region, Auth & CLI Error Taxonomy
 
-**Revision:** `2026-12-20` · **Coverage:** `23` Verified Diagnostic Codes across `6` Provider Ecosystems · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
+**Revision:** `2026-12-22` · **Coverage:** `27` Verified Diagnostic Codes across `6` Provider Ecosystems · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
 **Interactive Fixer:** [1-Second AI Payment & Error Fixer](https://suzhe.ai/en/ai-payment-fixer) · **Standalone Open Reference (JSON + Search):** [AI Error Codes Reference](https://suzhe-ai.github.io/ai-error-codes-reference/)
 
-This taxonomy standardizes **all 23 production error codes** documented across `suzhe.ai/en/error-*`, mirrored in the CC BY 4.0 dataset at [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/), and aligned with the **`/mcp` v1.4.0** `diagnose_ai_payment_error` tool specification.
+This taxonomy standardizes **all 27 production error codes** documented across `suzhe.ai/en/error-*`, mirrored in the CC BY 4.0 dataset at [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/), and aligned with the **`/mcp` v1.5.0** `diagnose_ai_payment_error` tool specification (including **4 new Claude Opus 5.6 / Sonnet 5.6 HTTP 400 diagnostics**).
 
 ---
 
@@ -13,7 +13,7 @@ This taxonomy standardizes **all 23 production error codes** documented across `
 | --- | ---: | --- |
 | **OpenAI / ChatGPT / Codex / Cloudflare 1020** | `8` | Cloudflare WAF `1020`, CLI `429`, Billing Hard Limit, 5h Shared Window, SSE/WebSocket Drops, Unusual Activity, IAP Lock, Carrier SMS HLR |
 | **Stripe Checkout (3DS2 / AVS / BIN)** | `3` | Recurring SaaS MCC `5734`/`7372` BIN blocks, AVS `incorrect_zip`, 3DS2 / SCA ACS iframe & split-tunnel failures |
-| **Anthropic / Claude / Claude Code** | `4` | Console API Balance / `ANTHROPIC_API_KEY` Clash, Org Suspension, Consumer Auto-Review Disable, VoIP / eSIM Phone Block |
+| **Anthropic / Claude 5.6 / Claude Code** | `8` | Claude 5.6 HTTP `400` (`effort` `xhigh`/`max` + `thinking disabled`, Sonnet 5.6 mandatory thinking, mid-turn `output_config.effort`, modified thinking blocks & `schema_enforcement_failed`), Console Balance / `ANTHROPIC_API_KEY` Clash, Org Suspension, Consumer Auto-Review Disable, VoIP / eSIM Phone Block |
 | **Google Gemini / Veo 3 / Payments** | `5` | Veo 3 / Flow AI Plan & Rollout Gate, AI Pro Eligibility, Workspace / Brand / 18+ Account Gate, Payments 365-Day Country Lock, Family Group 12-Month Lock |
 | **xAI Grok / X Premium** | `2` | X / `grok.com` Stripe Declines, Apple/Google IAP vs. Web SuperGrok & OAuth Conflicts |
 | **Cursor IDE** | `1` | Machine Telemetry ID Trial Limit & Stale Pro Auth Cache |
@@ -70,6 +70,15 @@ This taxonomy standardizes **all 23 production error codes** documented across `
 | 22 | `grok_supergrok_upgrade_failed` | `Unable to complete SuperGrok / X Premium+ upgrade / Subscription conflict` | Platform / IAP & OAuth Conflict | Active Apple IAP / Google Play X subscription blocking web Stripe upgrade, or `x.com` vs. `grok.com` OAuth mismatch | [en/error-grok-supergrok-upgrade-failed](https://suzhe.ai/en/error-grok-supergrok-upgrade-failed) |
 | 23 | `cursor_trial_limit` | `Too many free trial accounts used on this machine` | Device / Trial Telemetry Limit | Multiple trial logins bound to OS device telemetry ID, shared VM image, or stale cached free-tier token after Pro upgrade | [en/error-cursor-too-many-free-trials](https://suzhe.ai/en/error-cursor-too-many-free-trials) |
 
+### 2.6 Anthropic Claude 5.6 HTTP `400` & Schema Validation Errors (Codes #24–#27)
+
+| # | `error_type` Key | Verbatim Signal | Layer | Root Cause Summary | Canonical Fix Guide |
+| ---: | --- | --- | --- | --- | --- |
+| 24 | `claude_56_effort_thinking_conflict` | `HTTP 400 invalid_request_error: effort xhigh/max cannot be combined with thinking disabled on Claude 5.6` | Messages API / Request Config | `output_config.effort` = `"xhigh"`/`"max"` combined with `thinking: {"type": "disabled"}` | [Claude 5.6 Guide](claude-5-6-vs-gpt-6-3-astra.md) |
+| 25 | `claude_56_sonnet_thinking_required` | `HTTP 400 invalid_request_error: thinking type disabled is not supported on claude-sonnet-5-6` | Messages API / Model Policy | **Claude Sonnet 5.6** enforces mandatory thinking and rejects `disabled` | [Claude 5.6 Guide](claude-5-6-vs-gpt-6-3-astra.md) |
+| 26 | `claude_56_effort_midturn_switch` | `HTTP 400 invalid_request_error: effort cannot change when thinking is disabled on this model / mid-turn output_config.effort switch` | Messages API / Multi-Turn State | Switching `output_config.effort` mid-conversation across tool-use turns breaks state invariants | [Claude 5.6 Guide](claude-5-6-vs-gpt-6-3-astra.md) |
+| 27 | `claude_56_thinking_block_schema_failed` | `HTTP 400 schema_enforcement_failed: thinking block modified or deprecated nullable JSON schema keyword` | Messages API / History & Structured JSON | Editing/truncating historical `thinking` blocks or sending deprecated `"nullable": true` in JSON Schema | [Claude 5.6 Guide](claude-5-6-vs-gpt-6-3-astra.md) |
+
 ---
 
 ## 3. Fast CLI Triage Commands (Safe & Read-Only)
@@ -96,6 +105,9 @@ env | grep -iE 'OPENAI_API_KEY|ANTHROPIC_API_KEY'
 
 ---
 
-## 中文核心速查（全部 23 项报错）
+## 中文核心速查（全部 27 项报错）
 
-本分类表完整对齐 `suzhe.ai` 全站 **23 个独立报错排障页** 与开放数据集 [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)，新增覆盖 **Cloudflare Error 1020 访问被拒**（`openai_1020`）、**Anthropic API 余额不足 / `ANTHROPIC_API_KEY` 覆盖**（`anthropic_credit_balance_low`）与 **Google Veo 3 / Flow AI 视频积分地区与套餐不可用**（`gemini_veo3_credits_unavailable`）。需要 1 秒交互分诊请直接使用 [中文支付与报错诊断器](https://suzhe.ai/ai-payment-fixer) 或 [中文开源报错字典](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)。
+本分类表完整对齐 `suzhe.ai` 全站 **23 个独立账号/支付排障页** 与 **4 项 Claude 5.6 最新 HTTP 400 API 报错**（见开放数据集 [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)）。需要 1 秒交互分诊请直接使用 [中文支付与报错诊断器](https://suzhe.ai/ai-payment-fixer) 或 [中文开源报错字典](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)。
+
+- **ChatGPT Plus / Pro 原号直充（苏哲AI 稳定运营 1 年）**：现货 ChatGPT Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 — [https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=errors&utm_campaign=claude56_day1)
+- **English Solo Guide**：[https://suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=errors&utm_campaign=claude56_day1) · **No-Credit-Card AI**：[https://suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=readthedocs&utm_medium=errors&utm_campaign=claude56_day1)

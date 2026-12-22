@@ -20,17 +20,34 @@ All benchmark data in this hub is published under **CC BY 4.0**, and all client 
 | 23-Error Codes Open Reference | [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/) | Searchable 23-code diagnostic matrix & JSON taxonomy across 6 AI ecosystems |
 | Subscription vs API Calculator | [suzhe.ai/en/ai-cost-calculator](https://suzhe.ai/en/ai-cost-calculator) | Interactive monthly break-even simulator for Plus, Pro 10X/20X/50X, Gemini Pro, and Veo 3 |
 | ChatGPT Pro 50X Benchmark | [suzhe.ai/en/chatgpt-pro-50x](https://suzhe.ai/en/chatgpt-pro-50x) | `$500/mo` Pro 50X parallel Codex Persistent pool vs. raw flagship API break-even guide |
-| Remote Streamable HTTP MCP | [suzhe.ai/mcp](https://suzhe.ai/mcp) | Zero-install read-only MCP endpoint (`compare_ai_plans`, status, catalog, 23-code triage & cache ROI) |
+| Remote Streamable HTTP MCP | [suzhe.ai/mcp](https://suzhe.ai/mcp) | Zero-install read-only MCP endpoint `v1.5.0` (`compare_ai_plans` 17 models, status, catalog, 27-code triage & cache ROI) |
 | 1-Second Payment Error Fixer | [suzhe.ai/en/ai-payment-fixer](https://suzhe.ai/en/ai-payment-fixer) | Instant root-cause routing for Stripe declines, 3DS failures, Cloudflare 1020, and regional locks |
-| ChatGPT Plus / Pro Direct Recharge (ZH) | [suzhe.ai/gpt](https://suzhe.ai/gpt) | Passwordless direct recharge for your own OpenAI account with Alipay/WeChat/USDT and full history retention |
-| ChatGPT Plus Solo Subscription Guide (EN) | [suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus) | Official ChatGPT Plus solo subscription onboarding, GPT-6.3 Astra quota details, and billing troubleshooting |
-| No-Credit-Card AI Subscription Guide | [suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai) | Compliant AI subscription activation options when international Visa/Mastercard billing is unavailable |
-| ChatGPT Russia Payment & Regional Workarounds (RU) | [suzhe.ai/ru/chatgpt-russia-payment](https://suzhe.ai/ru/chatgpt-russia-payment) | Russian-language guide for bypassing card blocks and activating official ChatGPT Plus safely |
+| ChatGPT Plus / Pro 原号直充（苏哲AI 稳定运营 1 年） | [suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=index&utm_campaign=claude56_day1) | 免密码自助直充本人 OpenAI 原号（现货 Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070，支付宝/微信/USDT） |
+| ChatGPT Plus Solo Subscription Guide (EN) | [suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=index&utm_campaign=claude56_day1) | Official ChatGPT Plus solo subscription onboarding, GPT-6.3 Astra quota details, and billing troubleshooting |
+| No-Credit-Card AI Subscription Guide | [suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=readthedocs&utm_medium=index&utm_campaign=claude56_day1) | Compliant AI subscription activation options when international Visa/Mastercard billing is unavailable |
+
+## Dec 22, 2026 Highlight: Claude Opus 5.6 & Sonnet 5.6 vs. GPT-6.3 Astra
+
+Read the dedicated engineering breakdown at **[Claude 5.6 vs. GPT-6.3 Astra](claude-5-6-vs-gpt-6-3-astra.md)** (`/en/latest/claude-5-6-vs-gpt-6-3-astra/`):
+
+| Model | Input / 1M | Cached / 1M | Output / 1M | Benchmarks & Subscription Highlights |
+| --- | ---: | ---: | ---: | --- |
+| **Claude Opus 5.6** | `$4.00` | `$0.40` | `$20.00` | **AA v5.1: 65**, FrontierCode 2.0 `~57.6%`; **Holiday 2x** bump (Dec 21–Jan 3); `1.25x` write (`21.74%` breakeven) |
+| **Claude Sonnet 5.6** | `$2.00` | `$0.20` | `$10.00` | Free-tier default; **mandatory thinking**; denser tool calls (`~10%` higher spend at default `effort`) |
+| **GPT-6.3 Astra** | `$8.00` | `$0.40` | `$40.00` | **`>272K` input `2x` cliff** (`$16/$80`); **Plus/Pro 3x quota**; **Persistent Mode (24h)**; Terminal-Bench 4.1 `67.3%` |
+
+### Four New Claude 5.6 HTTP `400` Errors (`diagnose_ai_payment_error` v1.5.0)
+
+1. **`claude_56_effort_thinking_conflict`** (`HTTP 400`): `output_config.effort` set to `"xhigh"`/`"max"` while `thinking: {"type": "disabled"}`.
+2. **`claude_56_sonnet_thinking_required`** (`HTTP 400`): **Claude Sonnet 5.6** enforces mandatory thinking and rejects `thinking: {"type": "disabled"}`.
+3. **`claude_56_effort_midturn_switch`** (`HTTP 400`): Switching `output_config.effort` mid-conversation across multi-turn tool loops (`effort cannot change when thinking is disabled on this model`).
+4. **`claude_56_thinking_block_schema_failed`** (`HTTP 400`): Modifying/truncating historical `thinking` blocks or sending legacy `"nullable": true` JSON Schema (`schema_enforcement_failed`).
 
 ## Documentation Map
 
-1. **[Dec 2026 API Pricing & Cache Economics](api-pricing-dec-2026.md)** — Authoritative **December 20, 2026** rate sheet for **OpenAI GPT-6** (`6.3 Astra`, `6.2 Sol`, `6.1 Terra`, `6 Luna`, `272K` 2x cliff), **Anthropic Claude 5** (`Fable 5.2`, `Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`, `21.74%` cache breakeven, `1.1x` US `inference_geo`), **Google Gemini 4** (`Carbon`, `Neon`, `Helium -40%` & Batch, Jan 1 2027 `3.8 Flash` 2x hike), and **xAI Grok Build**.
-2. **[23-Error Diagnostic Code Taxonomy](error-codes-23-taxonomy.md)** — Complete **23-code** triage matrix spanning OpenAI/ChatGPT/Codex/Cloudflare `1020`, Stripe `3DS2`/AVS, Anthropic/Claude, Google Gemini/Veo 3/Payments, xAI Grok, and Cursor IDE.
+1. **[Claude 5.6 vs. GPT-6.3 Astra (Dec 22, 2026)](claude-5-6-vs-gpt-6-3-astra.md)** — Full quantitative table for **Claude Opus 5.6** (`$4/$20`, AA `65`, Holiday `2x`), **Claude Sonnet 5.6** (`$2/$10`), **GPT-6.3 Astra** (`$8/$40`, `>272K` `2x` cliff, `3x` quota, `24h` Persistent Mode), and the **4 new Claude 5.6 HTTP 400 errors**.
+2. **[Dec 2026 API Pricing & Cache Economics](api-pricing-dec-2026.md)** — Authoritative **December 22, 2026** rate sheet for **OpenAI GPT-6** (`6.3 Astra`, `6.2 Sol`, `6.1 Terra`, `6 Luna`, `272K` 2x cliff), **Anthropic Claude 5** (`Opus 5.6`, `Sonnet 5.6`, `Fable 5.2`, `Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`, `21.74%` cache breakeven, `1.1x` US `inference_geo`), **Google Gemini 4** (`Carbon`, `Neon`, `Helium -40%` & Batch, Jan 1 2027 `3.8 Flash` 2x hike), and **xAI Grok Build**.
+3. **[27-Error Diagnostic Code Taxonomy](error-codes-23-taxonomy.md)** — Complete **27-code** triage matrix spanning OpenAI/ChatGPT/Codex/Cloudflare `1020`, Stripe `3DS2`/AVS, Anthropic/Claude 5.6 HTTP 400, Google Gemini/Veo 3/Payments, xAI Grok, and Cursor IDE.
 3. **[2026 Pricing Benchmark](pricing-benchmark-2026.md)** — Historical & subscription break-even benchmarks across flagship tiers and Gemini Helium (`-40%` output & 50% Batch).
 4. **[ChatGPT Pro 50X & 10 Error Codes](chatgpt-pro-50x-and-errors.md)** — Full `$500/mo` **ChatGPT Pro 50X** vs. raw flagship API break-even math (`pro50x` preset) and original `/mcp` v1.3.0 diagnostic walkthrough.
 5. **[Payment & Error Field Guide](payment-errors-field-guide.md)** — Step-by-step engineering diagnostics for Stripe declines, Google AI Pro eligibility locks, OpenAI phone verification failures, and Codex HTTP `429` exhaustion.

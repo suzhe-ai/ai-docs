@@ -56,9 +56,10 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
+  - Claude 5.6 vs GPT-6.3 Astra: claude-5-6-vs-gpt-6-3-astra.md
   - Dec 2026 API Pricing: api-pricing-dec-2026.md
   - 2026 Pricing Benchmark: pricing-benchmark-2026.md
-  - 23-Error Diagnostic Taxonomy: error-codes-23-taxonomy.md
+  - 27-Error Diagnostic Taxonomy: error-codes-23-taxonomy.md
   - ChatGPT Pro 50X & 10 Error Codes: chatgpt-pro-50x-and-errors.md
   - Payment & Error Field Guide: payment-errors-field-guide.md
   - MCP Server Guide: mcp-server-guide.md
