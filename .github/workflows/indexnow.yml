@@ -10,6 +10,10 @@ on:
       - ".github/workflows/indexnow.yml"
   workflow_dispatch:
 
+concurrency:
+  group: rtd-indexnow-main
+  cancel-in-progress: true
+
 jobs:
   submit-indexnow:
     runs-on: ubuntu-latest
@@ -34,7 +38,7 @@ jobs:
           expected_key = os.environ["INDEXNOW_KEY"]
           headers = {"User-Agent": "Mozilla/5.0 (compatible; SuZheAI-IndexNow/1.0)"}
 
-          deadline = time.time() + 240
+          deadline = time.time() + 360
           build_ready = False
           while time.time() < deadline:
               try:
@@ -51,12 +55,12 @@ jobs:
                       break
               except Exception as exc:
                   print(f"Poll RTD API error: {exc}")
-              time.sleep(10)
+              time.sleep(15)
 
           if not build_ready:
               print("Warning: RTD build poll timed out; checking key file directly.")
 
-          for attempt in range(12):
+          for attempt in range(18):
               try:
                   req = urllib.request.Request(key_url, headers=headers)
                   with urllib.request.urlopen(req, timeout=15) as resp:
@@ -66,7 +70,7 @@ jobs:
                           break
               except Exception as exc:
                   print(f"Key check attempt {attempt + 1} failed: {exc}")
-              time.sleep(10)
+              time.sleep(15)
           else:
               raise SystemExit(f"Key file not live at {key_url}")
           PY
