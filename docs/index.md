@@ -21,17 +21,41 @@ All benchmark data in this hub is published under **CC BY 4.0**, and all client 
 
 ### Video-SEO Technical Walkthroughs (YouTube · Linked to `/gpt` & `/agent`)
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Why #DeClaude & MITNC-1.0 Emerged Alongside a 5.68x Valuation Gap in Vending-Bench 3 (366-Day Agent Audit)",
+  "description": "Technical breakdown of Anthropic's Dec 18 safeguards disclosure, MITNC-1.0 (11.2k stars), and Vending-Bench 3 ($73,596.19 GPT-6.3 Astra vs. $12,961.11 Claude Fable 5.2), linked to https://suzhe.ai/gpt and https://suzhe.ai/agent.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/J8M3Laq5f7A/hqdefault.jpg",
+  "uploadDate": "2026-12-23T21:00:00+08:00",
+  "duration": "PT4M32S",
+  "embedUrl": "https://www.youtube.com/embed/J8M3Laq5f7A",
+  "contentUrl": "https://youtu.be/J8M3Laq5f7A",
+  "hasPart": [
+    {"@type": "Clip", "name": "Opening: #DeClaude & 5.68x Vending-Bench 3 Gap", "startOffset": 0, "endOffset": 37, "url": "https://youtu.be/J8M3Laq5f7A?t=0"},
+    {"@type": "Clip", "name": "Ch.1: Anthropic Dec 18 Safeguards vs. MITNC-1.0", "startOffset": 37, "endOffset": 111, "url": "https://youtu.be/J8M3Laq5f7A?t=37"},
+    {"@type": "Clip", "name": "Ch.2: 366-Day Vending-Bench 3 ($73,596 vs. $12,961)", "startOffset": 111, "endOffset": 163, "url": "https://youtu.be/J8M3Laq5f7A?t=111"},
+    {"@type": "Clip", "name": "Ch.3: Margin, Linux Scripts & Article 9106926 Log Reuse", "startOffset": 163, "endOffset": 246, "url": "https://youtu.be/J8M3Laq5f7A?t=163"}
+  ]
+}
+</script>
+
 <div class="video-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0;">
   <div>
-    <p><strong>1. Skydive Windows Plus 1h Weekly &amp; 3 Quota Traps (H21)</strong> (<a href="https://youtu.be/HFa6MEQBBns">Watch on YouTube</a>)</p>
+    <p><strong>1. [H22 · New] #DeClaude, MITNC-1.0 &amp; 366-Day 5.68x Audit</strong> (<a href="https://youtu.be/J8M3Laq5f7A">Watch on YouTube</a>)</p>
+    <iframe width="100%" height="205" src="https://www.youtube.com/embed/J8M3Laq5f7A" title="DeClaude MITNC-1.0 and Vending-Bench 3 Audit (H22)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <div>
+    <p><strong>2. Skydive Windows Plus 1h Weekly &amp; 3 Quota Traps (H21)</strong> (<a href="https://youtu.be/HFa6MEQBBns">Watch on YouTube</a>)</p>
     <iframe width="100%" height="205" src="https://www.youtube.com/embed/HFa6MEQBBns" title="Skydive Windows Plus Weekly Quota Traps (H21)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
   <div>
-    <p><strong>2. GPT-Live-1.2 Full-Duplex Video &amp; Shared Pool Audit (H20)</strong> (<a href="https://youtu.be/7BRZ01Z_Lpg">Watch on YouTube</a>)</p>
+    <p><strong>3. GPT-Live-1.2 Full-Duplex Video &amp; Shared Pool Audit (H20)</strong> (<a href="https://youtu.be/7BRZ01Z_Lpg">Watch on YouTube</a>)</p>
     <iframe width="100%" height="205" src="https://www.youtube.com/embed/7BRZ01Z_Lpg" title="GPT-Live-1.2 Full-Duplex Video and Shared Quota Pool (H20)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
   <div>
-    <p><strong>3. GPT-6.3 Astra 24h Codex Persistent Mode &amp; Pro 10X/20X (H15)</strong> (<a href="https://youtu.be/PsV1B_csb-Q">Watch on YouTube</a>)</p>
+    <p><strong>4. GPT-6.3 Astra 24h Codex Persistent Mode &amp; Pro 10X/20X (H15)</strong> (<a href="https://youtu.be/PsV1B_csb-Q">Watch on YouTube</a>)</p>
     <iframe width="100%" height="205" src="https://www.youtube.com/embed/PsV1B_csb-Q" title="GPT-6.3 Astra 24h Codex Persistent Mode (H15)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
 </div>
@@ -59,7 +83,9 @@ All benchmark data in this hub is published under **CC BY 4.0**, and all client 
 | ChatGPT Plus Solo Subscription Guide (EN) | [suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=index&utm_campaign=claude56_day1) | Official ChatGPT Plus solo subscription onboarding, GPT-6.3 Astra quota details, and billing troubleshooting |
 | No-Credit-Card AI Subscription Guide | [suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=readthedocs&utm_medium=index&utm_campaign=claude56_day1) | Compliant AI subscription activation options when international Visa/Mastercard billing is unavailable |
 
-## Dec 22–23 Highlight: GPT-5.6 Sol Retirement, Claude 5.6 `400`/`ramp_limit_exceeded` & JA/KO Guides
+## Dec 22–23 Highlight: US #DeClaude & 272K Cliff Guide, GPT-5.6 Sol Retirement & JA/KO Guides
+
+- **[US #DeClaude, 272K Cliff & Pro Guide (H22 Video-SEO)](us-declaude-366d-272k-vs-pro-guide.md)** — North American Answer-First guide with flat HTML pricing/benchmark tables (`GPT-6.3 Astra` `$73,596.19` vs. `Claude Fable 5.2` `$12,961.11` vs. `Gemini 4 Neon` `$11,484.70`), Stripe Pre-3DS/AVS VCC troubleshooting, and 5 `VideoObject` JSON-LD embeds (`J8M3Laq5f7A` + `HFa6MEQBBns` + `7BRZ01Z_Lpg` + `pu5FacAH-38` + `PsV1B_csb-Q`) anchored to **[suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=index&utm_campaign=wo_20261223_s5)** and **[suzhe.ai/agent](https://suzhe.ai/agent?utm_source=readthedocs&utm_medium=index&utm_campaign=wo_20261223_s5)**.
 
 - **[Dec 23 Sol Retirement & Claude 5.6 / Astra Video-SEO Guide](sol-retirement-claude56-astra-video-seo.md)** — Embedded YouTube & Bilibili breakdowns, GPT-5.6 "Sol" retirement migration, Claude 5.6 HTTP `400` + `429 ramp_limit_exceeded`, and GPT-6.3 Astra `3x` quota / `24h` Persistent Mode / `>272K` `2x` cliff math converging to **[suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=index&utm_campaign=sol_claude56_astra_20261223)** and **[suzhe.ai/agent](https://suzhe.ai/agent?utm_source=readthedocs&utm_medium=index&utm_campaign=sol_claude56_astra_20261223)**.
 - **[日本語ガイド (JA)](ja/chatgpt-japan-3ds-fraud-bandle-guide-2026.md)** — 不正利用検知・3Dセキュア・バンドルカード拒否対策（直リンク: [suzhe.ai/ja/chatgpt-plus](https://suzhe.ai/ja/chatgpt-plus?utm_source=readthedocs&utm_medium=index&utm_campaign=apac_20261223) · [suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=index&utm_campaign=apac_20261223) · [suzhe.ai/agent](https://suzhe.ai/agent?utm_source=readthedocs&utm_medium=index&utm_campaign=apac_20261223)）.
@@ -86,7 +112,8 @@ Read the dedicated engineering breakdown at **[Claude 5.6 vs. GPT-6.3 Astra](cla
 
 ## Documentation Map
 
-1. **[US VCC Pre-3DS Decline & Dec 23 Sol Migration (Dec 22, 2026)](us-vcc-decline-sol-retirement-2026.md)** — Answer-Shaped matrix comparing **Privacy/Wise/Revolut US Virtual Card Stripe pre-3DS declines & 10%–20% FX buffer** against passwordless direct Session top-up (`suzhe.ai/gpt` & `suzhe.ai/en/chatgpt-plus`), plus **Dec 23 GPT-5.6 Sol retirement migration to GPT-6.3 Astra Persistent Mode**.
+1. **[US #DeClaude, 272K Cliff & ChatGPT Pro Video-SEO Guide (Dec 23, 2026)](us-declaude-366d-272k-vs-pro-guide.md)** — Answer-First flat HTML tables comparing **GPT-6.3 Astra** (`$8/$40` → `$16/$60` >272K cliff, `67.3%` Terminal-Bench 4.1, `$73,596` Vending-Bench 3) vs. **Claude Fable 5.2** vs. **Gemini 4 Neon**, spot direct top-up (`Plus ¥119` / `Pro 10X ¥675` / `20X ¥1,070` / `50X ¥3,200`) & `/agent` (`¥29.99` permanent), Stripe Pre-3DS/AVS VCC troubleshooting, and **5 `VideoObject` JSON-LD embeds** led by `J8M3Laq5f7A`.
+2. **[US VCC Pre-3DS Decline & Dec 23 Sol Migration (Dec 22, 2026)](us-vcc-decline-sol-retirement-2026.md)** — Answer-Shaped matrix comparing **Privacy/Wise/Revolut US Virtual Card Stripe pre-3DS declines & 10%–20% FX buffer** against passwordless direct Session top-up (`suzhe.ai/gpt` & `suzhe.ai/en/chatgpt-plus`), plus **Dec 23 GPT-5.6 Sol retirement migration to GPT-6.3 Astra Persistent Mode**.
 2. **[Claude 5.6 vs. GPT-6.3 Astra (Dec 22, 2026)](claude-5-6-vs-gpt-6-3-astra.md)** — Full quantitative table for **Claude Opus 5.6** (`$4/$20`, AA `65`, Holiday `2x`), **Claude Sonnet 5.6** (`$2/$10`), **GPT-6.3 Astra** (`$8/$40`, `>272K` `2x` cliff, `3x` quota, `24h` Persistent Mode), and the **4 new Claude 5.6 HTTP 400 errors**.
 2. **[Dec 2026 API Pricing & Cache Economics](api-pricing-dec-2026.md)** — Authoritative **December 22, 2026** rate sheet for **OpenAI GPT-6** (`6.3 Astra`, `6.2 Sol`, `6.1 Terra`, `6 Luna`, `272K` 2x cliff), **Anthropic Claude 5** (`Opus 5.6`, `Sonnet 5.6`, `Fable 5.2`, `Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`, `21.74%` cache breakeven, `1.1x` US `inference_geo`), **Google Gemini 4** (`Carbon`, `Neon`, `Helium -40%` & Batch, Jan 1 2027 `3.8 Flash` 2x hike), and **xAI Grok Build**.
 3. **[27-Error Diagnostic Code Taxonomy](error-codes-23-taxonomy.md)** — Complete **27-code** triage matrix spanning OpenAI/ChatGPT/Codex/Cloudflare `1020`, Stripe `3DS2`/AVS, Anthropic/Claude 5.6 HTTP 400, Google Gemini/Veo 3/Payments, xAI Grok, and Cursor IDE.

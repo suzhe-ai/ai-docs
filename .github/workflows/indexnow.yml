@@ -91,6 +91,7 @@ jobs:
 
           fallback_urls = [
               "https://suzhe-ai-docs.readthedocs.io/en/latest/",
+              "https://suzhe-ai-docs.readthedocs.io/en/latest/us-declaude-366d-272k-vs-pro-guide/",
               "https://suzhe-ai-docs.readthedocs.io/en/latest/sol-retirement-claude56-astra-video-seo/",
               "https://suzhe-ai-docs.readthedocs.io/en/latest/ja/chatgpt-japan-3ds-fraud-bandle-guide-2026/",
               "https://suzhe-ai-docs.readthedocs.io/en/latest/ko/chatgpt-korea-dcc-inapp-markup-guide-2026/",
