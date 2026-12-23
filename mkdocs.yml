@@ -66,7 +66,9 @@ nav:
   - Payment & Error Field Guide: payment-errors-field-guide.md
   - MCP Server Guide: mcp-server-guide.md
   - Live JSON APIs: live-json-apis.md
-  - 中文速查手册: zh-guide.md
+  - 中文指南 (ZH):
+    - 简体中文速查手册: zh-guide.md
+    - Session 安全边界与 ¥170–¥200 溢价/API 算账: zh/session-security-pricing-vs-api-2026.md
   - 日本語 (JA):
     - 不正利用検知・3DS・バンドルカード対策 (2026): ja/chatgpt-japan-3ds-fraud-bandle-guide-2026.md
   - 한국어 (KO):

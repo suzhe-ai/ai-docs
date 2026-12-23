@@ -10,9 +10,10 @@
 
 - **支付方式**：支持 **支付宝**、**微信支付** 与 **USDT (BEP20)**，付款后自动发卡并可自助激活。
 - **核心入口**：
+  - Session 免密安全边界、充后 3 步自检与市场 `¥170–¥200` 溢价 / API `272K` 悬崖算账：[Session 安全与算账专页](zh/session-security-pricing-vs-api-2026.md)
   - 无海外信用卡开通总指南：[suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai)
   - 官方稳定原号直充说明：[suzhe.ai/official-ai-recharge](https://suzhe.ai/official-ai-recharge)
-  - 实时现货直充与全部目录：[suzhe.ai/gpt（ChatGPT 原号直充）](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=zh_guide&utm_campaign=claude56_day1) · [suzhe.ai/catalog](https://suzhe.ai/catalog)
+  - 实时现货直充与代理独立 API：[suzhe.ai/gpt（ChatGPT 原号直充）](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=zh_guide&utm_campaign=claude56_day1) · [suzhe.ai/agent（永久代理 ¥29.99）](https://suzhe.ai/agent?utm_source=readthedocs&utm_medium=zh_guide&utm_campaign=wave23_zh_slot2)
   - 支付与地区报错 1 秒诊断器：[suzhe.ai/ai-payment-fixer](https://suzhe.ai/ai-payment-fixer)
   - 全球地区兼容性与支付方式速查：[suzhe.ai/ai-region-checker](https://suzhe.ai/ai-region-checker)
 
