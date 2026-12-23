@@ -56,6 +56,7 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
+  - Dec 23 Sol Retirement & Video-SEO: sol-retirement-claude56-astra-video-seo.md
   - US VCC Decline & Dec 23 Sol Migration: us-vcc-decline-sol-retirement-2026.md
   - Claude 5.6 vs GPT-6.3 Astra: claude-5-6-vs-gpt-6-3-astra.md
   - Dec 2026 API Pricing: api-pricing-dec-2026.md
@@ -66,6 +67,10 @@ nav:
   - MCP Server Guide: mcp-server-guide.md
   - Live JSON APIs: live-json-apis.md
   - 中文速查手册: zh-guide.md
+  - 日本語 (JA):
+    - 不正利用検知・3DS・バンドルカード対策 (2026): ja/chatgpt-japan-3ds-fraud-bandle-guide-2026.md
+  - 한국어 (KO):
+    - 해외결제·DCC 차단 및 앱스토어 3만 원대 해결 (2026): ko/chatgpt-korea-dcc-inapp-markup-guide-2026.md
   - Русский (RU):
     - Оплата ChatGPT из РФ и USDT BEP20 (2026): ru/chatgpt-russia-payment-astra-2026.md
     - Claude 5.6 vs GPT-6.3 Astra и ошибки Stripe: ru/claude-56-vs-gpt-63-stripe-errors.md
