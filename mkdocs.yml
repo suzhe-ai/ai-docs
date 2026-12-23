@@ -75,9 +75,11 @@ nav:
     - 해외결제·DCC 차단 및 앱스토어 3만 원대 해결 (2026): ko/chatgpt-korea-dcc-inapp-markup-guide-2026.md
   - Русский (RU):
     - Оплата ChatGPT из РФ и USDT BEP20 (2026): ru/chatgpt-russia-payment-astra-2026.md
+    - White-Label API и Telegram-бот для реселлеров РФ (2026): ru/white-label-agent-api-telegram-bot-2026.md
     - Claude 5.6 vs GPT-6.3 Astra и ошибки Stripe: ru/claude-56-vs-gpt-63-stripe-errors.md
   - فارسی (FA):
     - راهنمای خرید ChatGPT با تتر BEP20 (2026): fa/chatgpt-iran-usdt-bep20-guide-2026.md
+    - API نمایندگی و صفحه مستقل White-Label ایران (2026): fa/white-label-reseller-api-iran-2026.md
 
 extra:
   social:
