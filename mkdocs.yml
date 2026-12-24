@@ -1,7 +1,7 @@
-site_name: SuZhe AI Open Docs & Billing Field Guide
+site_name: SuZhe AI Open Source Docs — MCP Server, Python SDK & Error Taxonomy
 site_url: https://suzhe-ai-docs.readthedocs.io/en/latest/
-site_description: Open developer documentation, 2026 flagship AI pricing & break-even benchmarks, payment & region troubleshooting field guide, MCP server setup, and public read-only JSON APIs by SuZhe AI.
-site_author: SuZhe AI
+site_description: Technical documentation for suzhe-ai/ai-pricing-mcp, suzhe-ai-pricing Python CLI/SDK, 27-code AI API & billing error taxonomy, JSON/CSV token benchmarks, and MCP client integration.
+site_author: SuZhe AI Open Source
 repo_name: suzhe-ai/ai-pricing-mcp
 repo_url: https://github.com/suzhe-ai/ai-pricing-mcp
 copyright: Copyright &copy; 2026 SuZhe AI. Documentation licensed under CC BY 4.0; code snippets licensed under MIT.
@@ -56,41 +56,38 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
-  - 16-Question AI Buying FAQ (2026): nonbrand-ai-buying-faq-2026.md
-  - US #DeClaude, 272K Cliff & Pro Guide (H22): us-declaude-366d-272k-vs-pro-guide.md
-  - Dec 23 Sol Retirement & Video-SEO: sol-retirement-claude56-astra-video-seo.md
-  - US VCC Decline & Dec 23 Sol Migration: us-vcc-decline-sol-retirement-2026.md
-  - Claude 5.6 vs GPT-6.3 Astra: claude-5-6-vs-gpt-6-3-astra.md
-  - Dec 2026 API Pricing: api-pricing-dec-2026.md
-  - 2026 Pricing Benchmark: pricing-benchmark-2026.md
+  - MCP Server Guide (v1.5.0): mcp-server-guide.md
+  - Live JSON APIs & Python SDK: live-json-apis.md
   - 27-Error Diagnostic Taxonomy: error-codes-23-taxonomy.md
-  - ChatGPT Pro 50X & 10 Error Codes: chatgpt-pro-50x-and-errors.md
-  - Payment & Error Field Guide: payment-errors-field-guide.md
-  - MCP Server Guide: mcp-server-guide.md
-  - Live JSON APIs: live-json-apis.md
-  - 中文指南 (ZH):
-    - 简体中文速查手册: zh-guide.md
-    - Session 安全边界与 ¥170–¥200 溢价/API 算账: zh/session-security-pricing-vs-api-2026.md
-  - 日本語 (JA):
-    - 不正利用検知・3DS・バンドルカード対策 (2026): ja/chatgpt-japan-3ds-fraud-bandle-guide-2026.md
-  - 한국어 (KO):
-    - 해외결제·DCC 차단 및 앱스토어 3만 원대 해결 (2026): ko/chatgpt-korea-dcc-inapp-markup-guide-2026.md
-  - Русский (RU):
-    - Оплата ChatGPT из РФ и USDT BEP20 (2026): ru/chatgpt-russia-payment-astra-2026.md
-    - White-Label API и Telegram-бот для реселлеров РФ (2026): ru/white-label-agent-api-telegram-bot-2026.md
-    - Claude 5.6 vs GPT-6.3 Astra и ошибки Stripe: ru/claude-56-vs-gpt-63-stripe-errors.md
-  - فارسی (FA):
-    - راهنمای خرید ChatGPT با تتر BEP20 (2026): fa/chatgpt-iran-usdt-bep20-guide-2026.md
-    - API نمایندگی و صفحه مستقل White-Label ایران (2026): fa/white-label-reseller-api-iran-2026.md
+  - Payment & Region Error Guide: payment-errors-field-guide.md
+  - API Token Pricing & Cache Math: api-pricing-dec-2026.md
+  - Claude 5.6 vs GPT-6.3 Astra Specs: claude-5-6-vs-gpt-6-3-astra.md
+  - 2026 Token Break-Even Benchmark: pricing-benchmark-2026.md
+  - Pro 50X & 10-Code Diagnostics: chatgpt-pro-50x-and-errors.md
+  - Archived Reference & Migrations:
+    - 16-Question Benchmark Migration Notice: nonbrand-ai-buying-faq-2026.md
+    - Vending-Bench 3 & 272K Cliff Technical Notes: us-declaude-366d-272k-vs-pro-guide.md
+    - Sol Deprecation & Claude 5.6 HTTP 400 Notes: sol-retirement-claude56-astra-video-seo.md
+    - Stripe Pre-3DS & Model Migration Notes: us-vcc-decline-sol-retirement-2026.md
+  - Multilingual Technical Notes:
+    - ZH Open-Source Tools Reference: zh-guide.md
+    - ZH Session Scope & Article 9106926 Notes: zh/session-security-pricing-vs-api-2026.md
+    - JA 3DS & Fraud Filter Diagnostics: ja/chatgpt-japan-3ds-fraud-bandle-guide-2026.md
+    - KO DCC & Regional Card Diagnostics: ko/chatgpt-korea-dcc-inapp-markup-guide-2026.md
+    - RU Stripe & BEP20 Technical Notes: ru/chatgpt-russia-payment-astra-2026.md
+    - RU Bot & API Error Diagnostics: ru/white-label-agent-api-telegram-bot-2026.md
+    - RU Claude 5.6 HTTP 400 Reference: ru/claude-56-vs-gpt-63-stripe-errors.md
+    - FA BEP20 Confirmation & Error Notes: fa/chatgpt-iran-usdt-bep20-guide-2026.md
+    - FA Automation API Reference: fa/white-label-reseller-api-iran-2026.md
 
 extra:
   social:
-    - icon: fontawesome/solid/globe
-      link: https://suzhe.ai
-      name: SuZhe AI Main Site
     - icon: fontawesome/brands/github
-      link: https://github.com/suzhe-ai
-      name: SuZhe AI on GitHub
+      link: https://github.com/suzhe-ai/ai-pricing-mcp
+      name: ai-pricing-mcp on GitHub
+    - icon: fontawesome/brands/python
+      link: https://github.com/suzhe-ai/suzhe-ai-pricing
+      name: suzhe-ai-pricing Python SDK
     - icon: fontawesome/solid/chart-line
       link: https://suzhe-ai.github.io/ai-pricing-index/
       name: Open AI Pricing Index (CC BY 4.0)

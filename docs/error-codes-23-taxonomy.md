@@ -107,7 +107,4 @@ env | grep -iE 'OPENAI_API_KEY|ANTHROPIC_API_KEY'
 
 ## 中文核心速查（全部 27 项报错）
 
-本分类表完整对齐 `suzhe.ai` 全站 **23 个独立账号/支付排障页** 与 **4 项 Claude 5.6 最新 HTTP 400 API 报错**（见开放数据集 [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)）。需要 1 秒交互分诊请直接使用 [中文支付与报错诊断器](https://suzhe.ai/ai-payment-fixer) 或 [中文开源报错字典](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)。
-
-- **ChatGPT Plus / Pro 原号直充（苏哲AI 稳定运营 1 年）**：现货 ChatGPT Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 — [https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=errors&utm_campaign=claude56_day1)
-- **English Solo Guide**：[https://suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=errors&utm_campaign=claude56_day1) · **No-Credit-Card AI**：[https://suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=readthedocs&utm_medium=errors&utm_campaign=claude56_day1)
+本分类表完整对齐 `suzhe.ai` 全站 **23 个独立账号/支付排障页** 与 **4 项 Claude 5.6 最新 HTTP 400 API 报错**（见开放数据集 [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)）。需要 1 秒交互分诊请使用 [中文支付与报错诊断器](https://suzhe.ai/ai-payment-fixer) 或 [中文开源报错字典](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)；订阅方案对照与买词 FAQ 已迁至 [Open AI Pricing Index (GitHub Pages)](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)。

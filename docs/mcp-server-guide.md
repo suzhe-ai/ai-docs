@@ -226,7 +226,8 @@ Computes exact 30-day API bills, `272K` GPT-6.3 Astra cliff triggers, `21.74%` C
 
 ## 中文配置说明
 
-`@suzhe-ai/ai-pricing-mcp`（`v1.5.0`，远程免安装端点 `https://suzhe.ai/mcp`）是零第三方依赖的只读 MCP 服务，支持在 Claude Code、Cursor、Windsurf 与 Google Antigravity 中直接查询 2026–2027 订阅与 **17 款**模型 API 账单对比（含 **Claude Opus 5.6 / Sonnet 5.6 vs GPT-6.3 Astra**、`pro50x` 与 `helium_batch` 预设）、六大 AI 服务 15 分钟健康状态、实时商品库存以及 **27 项报错诊断**（含 4 项 Claude 5.6 最新 HTTP 400 报错）。
+`@suzhe-ai/ai-pricing-mcp`（`v1.5.0`，远程免安装端点 `https://suzhe.ai/mcp`）是零第三方依赖的只读 MCP 服务，支持在 Claude Code、Cursor、Windsurf 与 Google Antigravity 中直接查询 2026–2027 订阅与 **17 款**模型 API 账单对比（含 **Claude Opus 5.6 / Sonnet 5.6 vs GPT-6.3 Astra**、`pro50x` 与 `helium_batch` 预设）、六大 AI 服务 15 分钟健康状态、实时目录以及 **27 项报错诊断**（含 4 项 Claude 5.6 最新 HTTP 400 报错）。
 
-- **ChatGPT Plus / Pro 原号直充（苏哲AI 稳定运营 1 年）**：现货 ChatGPT Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 — [https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=mcp_guide&utm_campaign=claude56_day1)
-- **English Solo Guide**：[https://suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=mcp_guide&utm_campaign=claude56_day1) · **No-Credit-Card AI**：[https://suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=readthedocs&utm_medium=mcp_guide&utm_campaign=claude56_day1)
+- **GitHub 开源仓库（MIT）**：[github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp)
+- **Python CLI/SDK（MIT）**：[github.com/suzhe-ai/suzhe-ai-pricing](https://github.com/suzhe-ai/suzhe-ai-pricing)
+- **开放基准数据集（CC BY 4.0）**：[suzhe-ai.github.io/ai-pricing-index/](https://suzhe-ai.github.io/ai-pricing-index/)

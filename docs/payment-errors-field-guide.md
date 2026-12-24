@@ -12,14 +12,14 @@ OpenAI, Anthropic, and Cursor process card checkouts through Stripe Radar with s
 
 | Stripe Signal / Message | Most Likely Root Cause | Engineering Remediation |
 | --- | --- | --- |
-| `Your card was declined` (`generic_decline` / `do_not_honor`) | Issuing bank blocked cross-border recurring MCC, or prepaid/cross-border debit BIN rejected by Radar | Do **not** retry more than twice in 24h (triggers velocity lock). Switch to a domestic-region bank card matching IP country, App Store/Google Play billing, or passwordless direct top-up |
+| `Your card was declined` (`generic_decline` / `do_not_honor`) | Issuing bank blocked cross-border recurring MCC, or prepaid/cross-border debit BIN rejected by Radar | Do **not** retry more than twice in 24h (triggers velocity lock). Switch to a domestic-region bank card matching IP country or official App Store/Google Play billing |
 | `Your card does not support this type of purchase` | Card lacks recurring subscription / international e-commerce authorization | Enable international online transactions in banking app, or switch to non-recurring single-month redemption |
 | `We are unable to authenticate your payment method` | 3D Secure (3DS2 / SCA) challenge timed out or blocked by browser extensions / proxy split-tunnel | Disable ad-blockers on `checkout.stripe.com`, keep browser IP stable through the ACS redirect, or use a clean profile |
 | `Postal code / Billing address mismatch` | AVS check failed against card issuer records | Enter the exact ZIP/postal code registered with the issuing bank rather than a proxy city |
 
 - Detailed Stripe code breakdown: [Stripe Card Declined on AI Checkout Guide](https://suzhe.ai/en/stripe-card-declined-ai)
-- US Virtual Card (`Privacy` / `Wise` / `Revolut`) Pre-3DS `"result":"blocked"` & 10%–20% FX Buffer vs. Direct Session Top-Up + Dec 23 `GPT-5.6 Sol` Migration: [US VCC & Sol Migration Field Guide](us-vcc-decline-sol-retirement-2026.md)
-- Passwordless Solo Account Direct Top-Up (Plus `¥119` / Pro 10X `¥675` / Pro 20X `¥1,070`, SuZhe AI operating stably for 1 year): [suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=payment_guide&utm_campaign=us_slot5_20261222) · [English ChatGPT Plus Guide](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=payment_guide&utm_campaign=us_slot5_20261222)
+- Technical Pre-3DS & Model Migration Notes: [US VCC & Sol Migration Technical Notes](us-vcc-decline-sol-retirement-2026.md)
+- Commercial Subscription Comparison (Migrated to GitHub Pages): [Open AI Pricing Index](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)
 
 ---
 
@@ -75,7 +75,7 @@ def backoff_seconds(attempt: int, retry_after: float | None = None, cap: float =
 ```
 
 - Shared pool & Codex quota planning: [Codex Credits & Shared Pool Guide](https://suzhe.ai/en/codex-credits-guide)
-- Account continuity & passwordless official top-up (keeping your own account history and Projects): [Official Direct Top-Up Guide](https://suzhe.ai/en/official-ai-recharge)
+- 27-Error Diagnostic JSON Reference: [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)
 
 ---
 

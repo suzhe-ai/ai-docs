@@ -4,37 +4,8 @@
 
 On December 21, 2026, Anthropic launched **Claude Opus 5.6** and **Claude Sonnet 5.6** alongside a **Holiday Usage Bump (`2x` quota on Claude Pro & Max from Dec 21, 2026 to Jan 3, 2027)**. This reference pairs their verified API economics and four new HTTP `400` API error diagnostics directly against **OpenAI GPT-6.3 Astra** (`272K` `2x` cliff, `3x` Plus/Pro quota, and `24h` Codex Persistent Mode).
 
-## Answer-First: Fixed Subscription Pools (`/gpt`) & White-Label Reseller API (`/agent`) vs. GPT-6.3 Astra `272K` `2x` Cliff
-
-**Direct Answer (SuZhe AI · 1 Year Stable Operation):** Metered **GPT-6.3 Astra** (`$8/$40`) doubles **`2x` to `$16/$80` per 1M tokens** above `272,000` input tokens, while Claude 5.6 enforces strict HTTP `400` validation and `429 ramp_limit_exceeded` on Fast Mode bursts. Capping interactive coding on your own OpenAI account via **[suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=claude56_top&utm_campaign=wo_s4_20261223)** or scaling client fulfillment through **[suzhe.ai/agent](https://suzhe.ai/agent?utm_source=readthedocs&utm_medium=claude56_top&utm_campaign=wo_s4_20261223)** (**White-Label Reseller API & Zero-Brand Activation Page**, `¥29.99` permanent) eliminates token cliff variance.
-
-### Direct Top-Up & Reseller Wholesale Comparison
-
-| Tier / Billing Route | Official / Metered Baseline | Direct Top-Up (`/gpt`) | Reseller Wholesale (`/agent`) | Key Scope & Protection |
-| --- | ---: | ---: | ---: | --- |
-| **ChatGPT Plus (1 Month)** | `$20 / mo` | **`¥119`** | **`¥115`** | **3x GPT-6.3 Astra** quota + **GPT-Live-1.2** video; 1–3 min passwordless Session recharge |
-| **ChatGPT Pro 10X** | `$100 / mo` | **`¥675`** | **`¥650`** | Lifts Plus 5h shared sliding window bottleneck for daily **Codex CLI** |
-| **ChatGPT Pro 20X** | `$200 / mo` | **`¥1,070`** | **`¥1,050`** | **24h Codex Persistent Mode** + native audio/video analysis (new or upgrade) |
-| **ChatGPT Pro 50X** | `$500 / mo` | **`¥3,200`** | **`¥3,150`** | Parallel multi-agent Codex Persistent pool (`300+` tasks/day) |
-| **White-Label Reseller API (`/agent`)** | Custom upstream infra | **`¥29.99`** permanent | Wholesale rates above | **Zero-Brand Activation Page** (no SuZhe AI logo) + automated REST API delivery |
-| **GPT-6.3 Astra API (`>272K` Cliff)** | `$8.00 / $40.00` (`<=272K`) | **`$16.00 / $80.00`** (`>272K` **2x**) | Flat-rate pools cap cliff | Multi-turn Codex loops cross `272K` around step 30; Pro tiers lock monthly spend |
-
-### Video-SEO Technical Walkthroughs (YouTube · Linked to `/gpt` & `/agent`)
-
-<div class="video-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0;">
-  <div>
-    <p><strong>1. Skydive Windows Plus 1h Weekly &amp; 3 Quota Traps (H21)</strong> (<a href="https://youtu.be/HFa6MEQBBns">Watch on YouTube</a>)</p>
-    <iframe width="100%" height="205" src="https://www.youtube.com/embed/HFa6MEQBBns" title="Skydive Windows Plus Weekly Quota Traps (H21)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-  </div>
-  <div>
-    <p><strong>2. GPT-Live-1.2 Full-Duplex Video &amp; Shared Pool Audit (H20)</strong> (<a href="https://youtu.be/7BRZ01Z_Lpg">Watch on YouTube</a>)</p>
-    <iframe width="100%" height="205" src="https://www.youtube.com/embed/7BRZ01Z_Lpg" title="GPT-Live-1.2 Full-Duplex Video and Shared Quota Pool (H20)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-  </div>
-  <div>
-    <p><strong>3. GPT-6.3 Astra 24h Codex Persistent Mode &amp; Pro 10X/20X (H15)</strong> (<a href="https://youtu.be/PsV1B_csb-Q">Watch on YouTube</a>)</p>
-    <iframe width="100%" height="205" src="https://www.youtube.com/embed/PsV1B_csb-Q" title="GPT-6.3 Astra 24h Codex Persistent Mode (H15)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-  </div>
-</div>
+!!! note "Subscription Comparison Matrix Migrated"
+    Regional subscription pricing comparisons have been moved to GitHub Pages: **[`ai-pricing-index`](https://suzhe-ai.github.io/ai-pricing-index/)** and **[`nonbrand-ai-buying-faq-2026.html`](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)**.
 
 ---
 
@@ -66,11 +37,10 @@ Cross-reference JSON & interactive lookup: [AI Error Codes Reference (`errors-20
 
 ---
 
-## 3. Direct Subscription & No-Credit-Card Onboarding
+## 3. Open-Source Benchmarks & Migrated Buying Guides
 
-When metered API spikes from `>272K` GPT-6.3 Astra calls or multi-hour Codex Persistent Mode runs exceed `$20–$200/month`, moving interactive coding to a solo official subscription caps monthly spend:
+When metered API spikes from `>272K` GPT-6.3 Astra calls or multi-hour Codex Persistent Mode runs exceed fixed subscription budgets, evaluate subscription vs. API break-even points via:
 
-- **中文原号直充（苏哲AI 稳定运营 1 年）**：免密码自助直充本人 OpenAI 原号（保留聊天记忆、Projects 与 Custom GPTs；现货 **ChatGPT Plus ¥119** / **Pro 10X ¥675** / **Pro 20X ¥1,070** / **Pro 50X ¥3,200**，支持支付宝 / 微信 / USDT，1 个月掉订阅按剩余天数退差价）：[https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=readthedocs&utm_medium=claude56_guide&utm_campaign=wo_s4_20261223)
-- **White-Label Reseller API & Zero-Brand Activation Page（`/agent` · `¥29.99` 永久）**：Wholesale rates (**Plus ¥115** / **Pro 10X ¥650** / **Pro 20X ¥1,050** / **Pro 50X ¥3,150**) + REST API automated delivery：[https://suzhe.ai/agent](https://suzhe.ai/agent?utm_source=readthedocs&utm_medium=claude56_guide&utm_campaign=wo_s4_20261223)
-- **English Solo Subscription Guide**: [https://suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=readthedocs&utm_medium=claude56_guide&utm_campaign=wo_s4_20261223)
-- **No-Credit-Card AI Activation Guide**: [https://suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=readthedocs&utm_medium=claude56_guide&utm_campaign=wo_s4_20261223)
+- **Open AI Pricing Index (CC BY 4.0):** [https://suzhe-ai.github.io/ai-pricing-index/](https://suzhe-ai.github.io/ai-pricing-index/)
+- **16-Question Non-Brand Buying FAQ:** [https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)
+- **Remote Read-Only MCP Endpoint (`v1.5.0`):** `https://suzhe.ai/mcp` (`npx -y @suzhe-ai/ai-pricing-mcp`)

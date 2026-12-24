@@ -1,55 +1,39 @@
-# SuZhe AI Open Docs & Billing Field Guide
+# SuZhe AI Open Source Technical Docs (`ai-pricing-mcp` & `suzhe-ai-pricing`)
 
-Open bilingual documentation hub designed for **Read the Docs** (`https://suzhe-ai-docs.readthedocs.io/`) using **MkDocs Material** with zero heavy build dependencies.
+Open-source developer documentation for **[`suzhe-ai/ai-pricing-mcp`](https://github.com/suzhe-ai/ai-pricing-mcp)** and **[`suzhe-ai/suzhe-ai-pricing`](https://github.com/suzhe-ai/suzhe-ai-pricing)**, hosted on **Read the Docs** (`https://suzhe-ai-docs.readthedocs.io/`) using **MkDocs Material**.
 
-## Contents
+> **Scope & Migration Notice:** This Read the Docs hub is strictly focused on open-source MCP server integration, Python CLI/SDK usage, the **27-code AI API & billing error taxonomy**, and **CC BY 4.0 JSON/CSV model token benchmarks**. Commercial subscription comparison matrices and buyer FAQs have been migrated to GitHub Pages: **[`ai-pricing-index`](https://suzhe-ai.github.io/ai-pricing-index/)** and **[`nonbrand-ai-buying-faq-2026.html`](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)**.
 
-| Page | Source File | Focus |
+## Documentation Scope
+
+| Section | Source File | Technical Focus |
 | --- | --- | --- |
-| Overview | [`docs/index.md`](docs/index.md) | Tool directory, open datasets, and quick-start navigation |
-| Claude 5.6 vs GPT-6.3 Astra | [`docs/claude-5-6-vs-gpt-6-3-astra.md`](docs/claude-5-6-vs-gpt-6-3-astra.md) | Claude Opus 5.6 (`$4/$20`, AA 65, Holiday 2x) & Sonnet 5.6 (`$2/$10`) vs GPT-6.3 Astra (`$8/$40`, >272K 2x cliff, 3x quota, 24h Persistent) + 4 new HTTP 400 codes |
-| 2026 Pricing Benchmark | [`docs/pricing-benchmark-2026.md`](docs/pricing-benchmark-2026.md) | GPT-6.3 Astra, GPT-Live-1.2, Gemini Helium (`-40%` output & Batch), Gemini 4 Carbon, Claude 4.5/5.6 break-even math & CC BY 4.0 data |
-| Payment & Error Field Guide | [`docs/payment-errors-field-guide.md`](docs/payment-errors-field-guide.md) | Stripe decline codes, Google AI Pro regional/profile locks, OpenAI phone verification, Codex `429` diagnostics |
-| MCP Server Guide | [`docs/mcp-server-guide.md`](docs/mcp-server-guide.md) | `@suzhe-ai/ai-pricing-mcp` v1.5.0 installation (17 models, 27 errors), Claude Code / Cursor / Windsurf / Antigravity `mcp.json` |
-| Live JSON APIs | [`docs/live-json-apis.md`](docs/live-json-apis.md) | Public unauthenticated endpoints (`/ai-status.json`, `/ai-catalog.json`, `/ai-qa.json`, `/llms.txt`) with `curl` and Python examples |
-| 中文速查手册 | [`docs/zh-guide.md`](docs/zh-guide.md) | 简体中文无海外信用卡官方开通、实时状态雷达、在线 2FA 与 Token 成本工具指南 |
+| Overview & Architecture | [`docs/index.md`](docs/index.md) | `ai-pricing-mcp` (`v1.5.0`), `suzhe-ai-pricing` CLI/SDK, 27-error taxonomy, and open JSON feeds |
+| MCP Server Guide | [`docs/mcp-server-guide.md`](docs/mcp-server-guide.md) | `@suzhe-ai/ai-pricing-mcp` installation, Streamable HTTP (`https://suzhe.ai/mcp`), and IDE configs |
+| Python CLI & JSON Feeds | [`docs/live-json-apis.md`](docs/live-json-apis.md) | Unauthenticated read-only endpoints (`/ai-status.json`, `/ai-catalog.json`, `/ai-qa.json`) |
+| 27-Error Diagnostic Taxonomy | [`docs/error-codes-23-taxonomy.md`](docs/error-codes-23-taxonomy.md) | Standardized 27-code error matrix across OpenAI, Anthropic Claude 5.6, Stripe, Google, xAI, and Cursor |
+| Payment & Region Error Guide | [`docs/payment-errors-field-guide.md`](docs/payment-errors-field-guide.md) | Root-cause engineering analysis for Stripe Pre-3DS/AVS, Google Payments locks, and Codex `429` |
+| Dec 2026 API Pricing Math | [`docs/api-pricing-dec-2026.md`](docs/api-pricing-dec-2026.md) | Token pricing formulas, `>272K` `2x` cliff, `21.74%` cache breakeven, and Gemini Helium Batch |
+| Claude 5.6 vs GPT-6.3 Astra | [`docs/claude-5-6-vs-gpt-6-3-astra.md`](docs/claude-5-6-vs-gpt-6-3-astra.md) | Quantitative benchmark comparison and 4 new Claude 5.6 HTTP `400` validation schemas |
 
-## Local Preview
+## Local Preview & Build
 
 ```bash
 python -m venv .venv
-# Linux / macOS: source .venv/bin/activate
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+# Linux / macOS: source .venv/bin/activate
 pip install -r docs/requirements.txt
-mkdocs serve
-```
-
-## Build Static Site
-
-```bash
 mkdocs build --strict
 ```
 
-## Read the Docs Deployment
+## Open-Source Repositories & Datasets
 
-1. Push this directory as a public GitHub repository (for example `suzhe-ai/suzhe-ai-docs`).
-2. Import the repository at [app.readthedocs.org](https://app.readthedocs.org/) with project slug `suzhe-ai-docs`.
-3. Read the Docs automatically reads `.readthedocs.yaml` (v2, Python 3.12, `mkdocs.yml`, `docs/requirements.txt`).
-
-## Companion Links
-
-- Main Platform: [https://suzhe.ai](https://suzhe.ai)
-- ChatGPT Plus / Pro 原号直充（苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070）: [https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=github&utm_medium=rtd_readme&utm_campaign=claude56_day1)
-- English ChatGPT Plus Solo Guide: [https://suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus?utm_source=github&utm_medium=rtd_readme&utm_campaign=claude56_day1)
-- No-Credit-Card AI Subscription Guide: [https://suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai?utm_source=github&utm_medium=rtd_readme&utm_campaign=claude56_day1)
-- Live AI Status Radar: [https://suzhe.ai/en/ai-status](https://suzhe.ai/en/ai-status)
-- Multi-Model Token Counter: [https://suzhe.ai/en/token-counter](https://suzhe.ai/en/token-counter)
-- Open Pricing Dataset (CC BY 4.0): [https://suzhe-ai.github.io/ai-pricing-index/](https://suzhe-ai.github.io/ai-pricing-index/)
-- MCP Server Repository: [https://github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp)
+- **MCP Server Repository (MIT):** [github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp)
+- **Python CLI & SDK (MIT):** [github.com/suzhe-ai/suzhe-ai-pricing](https://github.com/suzhe-ai/suzhe-ai-pricing)
+- **Open Pricing Dataset Mirror (CC BY 4.0):** [suzhe-ai.github.io/ai-pricing-index/](https://suzhe-ai.github.io/ai-pricing-index/)
+- **27-Error Reference Mirror:** [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)
 
 ## License
-
-Dual-licensed:
 
 - **Documentation & benchmark datasets** (`docs/*.md`): [CC BY 4.0](LICENSE)
 - **Configuration, scripts, and code examples**: [MIT License](LICENSE)

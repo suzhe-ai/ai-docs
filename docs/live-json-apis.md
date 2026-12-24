@@ -133,14 +133,12 @@ suzhe-ai qa --lang en
 
 ---
 
-## 7. Direct Subscription & Regional Payment Guides
+## 7. Related Open-Source Datasets & Diagnostic Portals
 
-For end-user onboarding and cross-border billing recovery paired with the live catalog endpoints above:
-
-- **ChatGPT Plus / Pro Passwordless Direct Recharge (ZH):** [suzhe.ai/gpt](https://suzhe.ai/gpt)
-- **ChatGPT Plus Official Solo Subscription Guide (EN):** [suzhe.ai/en/chatgpt-plus](https://suzhe.ai/en/chatgpt-plus)
-- **No-Credit-Card AI Activation Path:** [suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai)
-- **ChatGPT Russia Payment & Billing Guide (RU):** [suzhe.ai/ru/chatgpt-russia-payment](https://suzhe.ai/ru/chatgpt-russia-payment)
+- **Open AI Pricing Index (CC BY 4.0):** [suzhe-ai.github.io/ai-pricing-index/](https://suzhe-ai.github.io/ai-pricing-index/)
+- **27-Error Diagnostic Taxonomy:** [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)
+- **MCP Server Source (MIT):** [github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp)
+- **Python CLI & SDK (MIT):** [github.com/suzhe-ai/suzhe-ai-pricing](https://github.com/suzhe-ai/suzhe-ai-pricing)
 
 ---
 
