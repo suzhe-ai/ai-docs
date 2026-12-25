@@ -1,0 +1,48 @@
+name: RTD Anti-Spam & Technical Scope Guard
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "README.md"
+      - "scripts/antispam_guard.py"
+      - ".github/workflows/antispam-guard.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "README.md"
+      - "scripts/antispam_guard.py"
+      - ".github/workflows/antispam-guard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rtd-antispam-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  antispam-guard:
+    name: Verify pure technical scope & intercept forbidden copy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run synthetic forbidden-word interception self-test
+        run: python3 scripts/antispam_guard.py --self-test
+
+      - name: Scan docs/, mkdocs.yml, and README.md
+        run: python3 scripts/antispam_guard.py --root .

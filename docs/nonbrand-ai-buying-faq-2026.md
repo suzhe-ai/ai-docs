@@ -1,7 +1,7 @@
 # Non-Brand AI Buying FAQ Migration Notice & Technical Reference
 
 !!! info "Page Migrated to GitHub Pages"
-    The complete 16-question Chinese & English buyer comparison matrix (including subscription pricing, Apple App Store IAP tax analysis, virtual card FX overhead, and reseller benchmarks) has been moved out of Read the Docs to our dedicated static portal on GitHub Pages:
+    The complete 16-question Chinese & English buyer comparison matrix (including subscription plan comparisons, regional app store billing taxes, and provider benchmarks) has been moved out of Read the Docs to our dedicated static portal on GitHub Pages:
 
     - **Canonical 16-Question Bilingual FAQ (ZH/EN):** [https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)
     - **Chinese Setup & Troubleshooting Portal:** [https://suzhe-ai.github.io/ai-dev-setup-guide/](https://suzhe-ai.github.io/ai-dev-setup-guide/)
