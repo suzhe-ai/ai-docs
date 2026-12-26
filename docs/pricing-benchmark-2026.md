@@ -1,8 +1,8 @@
 # 2026 Flagship Model Pricing & Subscription Break-Even Benchmark
 
-**Benchmark Revision:** `2026-12-23` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · **Canonical Web Edition:** [suzhe.ai/en/ai-pricing-benchmark-2026](https://suzhe.ai/en/ai-pricing-benchmark-2026)
+**Benchmark Revision:** `2026-12-26` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · **Entity Backing:** `631.6k★` ([`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)) · **Official MCP:** [`io.github.suzhe-ai/ai-pricing-mcp` `v1.5.0`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe) · **Canonical Web Edition:** [suzhe.ai/en/ai-pricing-benchmark-2026](https://suzhe.ai/en/ai-pricing-benchmark-2026)
 
-This benchmark tracks metered API rates and fixed-quota subscription crossover points following the December 2026 releases of **OpenAI GPT-Live-1.2**, **GPT-6.3 Astra** (`$8/$40` base, `>272K` `2x` cliff at `$16/$80`), **Google Gemini Helium**, **Gemini 4 Carbon**, and **Anthropic Claude 5.6 / 4.5**.
+This benchmark tracks metered API rates and fixed-quota subscription crossover points following the December 2026 releases of **OpenAI GPT-Live-1.2**, **GPT-6.3 Astra** (`$8/$40` base, `>272K` `2x` cliff at `$16/$80` across the entire call), **Google Gemini Helium**, **Gemini 4 Carbon**, and **Anthropic Claude 5.6 / 4.5**.
 
 !!! note "Commercial Comparisons Migrated"
     Regional subscription pricing comparisons have been moved to GitHub Pages: **[`ai-pricing-index`](https://suzhe-ai.github.io/ai-pricing-index/)** and **[`nonbrand-ai-buying-faq-2026.html`](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)**.
@@ -75,6 +75,11 @@ All structured benchmark tables are mirrored on two independent origins under **
 - **Raw JSON Dataset:** `https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.json`
 - **Raw CSV Dataset:** `https://suzhe-ai.github.io/ai-pricing-index/data/2026-12-ai-pricing-benchmark.csv`
 - **Live Store Catalog JSON:** `https://suzhe.ai/ai-catalog.json` (see [Live JSON APIs](live-json-apis.md))
+
+### `>272K` Step-Function Cliff & White-Label REST API Integration Notes (2026-12-26)
+
+- **`>272K` Whole-Request Doubling:** On **GPT-6.3 Astra**, once total prompt input exceeds `272,000` tokens, the entire call shifts from `$8.00 / $0.40 / $40.00` to `$16.00 / $0.80 / $80.00` per 1M tokens (`100%` immediate jump). At `120` daily calls (`3,600`/month), crossing `272,001` tokens pushes monthly metered spend from `$4,688.64` to `$9,377.28` (`50%` cached, `4,000` output tokens). Compact context at `240K` or verify crossover points via `calculate_context_cache_roi` on `https://suzhe.ai/mcp`.
+- **White-Label / Reseller REST API Specification:** Automated B2B provisioning pipelines bind strictly to user-supplied 36-char UUID `Account ID` + single-use `session_token` (preserving OpenAI Article 9106926 assets without password retention), require UUID v4 `Idempotency-Key` headers and HMAC-SHA256 webhook signatures, and isolate downstream UIs with zero upstream logos. See [API Pricing & White-Label REST Spec](api-pricing-dec-2026.md) and the 6-column comparison matrix at [nonbrand-ai-buying-faq-2026.html](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html).
 
 ## 中文核心结论与盈亏拐点
 

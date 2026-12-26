@@ -1,7 +1,7 @@
 # December 2026 Authoritative AI API Pricing & Prompt Cache Economics
 
-**Verified Revision:** `2026-12-24` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
-**Open Source & Benchmark Links:** [Open AI Pricing Index (CC BY 4.0)](https://suzhe-ai.github.io/ai-pricing-index/) · [Claude 5.6 vs. GPT-6.3 Astra](claude-5-6-vs-gpt-6-3-astra.md) · [MCP Server Guide](mcp-server-guide.md)
+**Verified Revision:** `2026-12-26` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · **Entity Backing:** `631.6k★` ([`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)) · **Official MCP Registry:** [`io.github.suzhe-ai/ai-pricing-mcp` `v1.5.0`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)  
+**Open Source & Benchmark Links:** [Open AI Pricing Index (CC BY 4.0)](https://suzhe-ai.github.io/ai-pricing-index/) · [6-Column Buying Matrix](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html) · [Claude 5.6 vs. GPT-6.3 Astra](claude-5-6-vs-gpt-6-3-astra.md) · [MCP Server Guide](mcp-server-guide.md)
 
 !!! note "Subscription Comparisons Migrated"
     Regional subscription pricing comparisons and buyer FAQs have moved to [ai-pricing-index (`nonbrand-ai-buying-faq-2026.html`)](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html). This document covers metered API pricing, context cliffs, and prompt-cache math.
@@ -42,6 +42,26 @@ GPT-6.3 Astra's base rate (`$8.00` input / `$0.40` cached / `$40.00` output per 
 | --- | ---: | ---: | ---: | --- |
 | `<= 272,000` input tokens | `$8.00` | `$0.40` | `$40.00` | Normal PR diffs, scoped file packs, compacted threads |
 | `> 272,000` input tokens | `$16.00` | `$0.80` | `$80.00` | Unpruned monorepo dumps, multi-hour agent histories |
+
+#### Piecewise Step-Function Cost Accounting (`272,000` Boundary)
+
+Because the `2.0x` multiplier applies to the **entire request** (not marginally above `272K`), adding a single token at the cliff doubles the whole call bill:
+
+```python
+def gpt63_astra_call_usd(input_tokens: int, cached_tokens: int, output_tokens: int) -> float:
+    mult = 2.0 if (input_tokens + cached_tokens) > 272_000 else 1.0
+    uncached_usd = (input_tokens / 1_000_000) * 8.00 * mult
+    cached_usd = (cached_tokens / 1_000_000) * 0.40 * mult
+    output_usd = (output_tokens / 1_000_000) * 40.00 * mult
+    return round(uncached_usd + cached_usd + output_usd, 4)
+```
+
+| Total Context Tokens (`uncached + cached`) | Regime | Per-Call (`4,000` out, `50%` cached) | 120 Calls/Day (30 Days) | Cost Delta vs. `272,000` |
+| ---: | --- | ---: | ---: | ---: |
+| `200,000` | Base (`1.0x`) | `$1.0000` | `$3,600.00` | Baseline below cliff |
+| `272,000` | Boundary (`1.0x`) | `$1.3024` | `$4,688.64` | Max pre-cliff call |
+| `272,001` | Cliff (`2.0x`) | **`$2.6048`** | **`$9,377.28`** | **`+100.0%` instant step jump** |
+| `350,000` | Extended (`2.0x`) | **`$3.2600`** | **`$11,736.00`** | Compact `<240K` or cap with Pro 20X/50X |
 
 **Mitigation:** Enforce automatic prompt compaction below `240K` tokens in metered pipelines, or run unbounded interactive sessions inside flat-rate **ChatGPT Pro 20X (`$200/mo`)** or **ChatGPT Pro 50X (`$500/mo`)** pools. Model your exact context profile interactively at [suzhe.ai/en/ai-context-window-calculator](https://suzhe.ai/en/ai-context-window-calculator).
 
@@ -139,3 +159,33 @@ Explore live side-by-side benchmarks and datasets across the SuZhe AI open netwo
 - **16-Question Non-Brand Buying FAQ:** [https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)
 - **MCP Server Repository (`v1.5.0`):** [https://github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp)
 - **Python CLI & SDK (`v1.1.0`):** [https://github.com/suzhe-ai/suzhe-ai-pricing](https://github.com/suzhe-ai/suzhe-ai-pricing)
+
+---
+
+## 6. White-Label / Reseller REST API Engineering Interface Specification
+
+For downstream developer platforms, IDE plugins, and automated bot pipelines implementing white-label subscription fulfillment with zero upstream brand leakage, the canonical engineering contract follows four deterministic invariants (full commercial comparison matrix hosted at [nonbrand-ai-buying-faq-2026.html](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html) and [chatgpt-plus-pro-guide.html](https://suzhe-ai.github.io/ai-dev-setup-guide/chatgpt-plus-pro-guide.html)):
+
+| Interface Layer | Required Field / Header | Engineering Contract & Invariant |
+| --- | --- | --- |
+| **Idempotent Dispatch** | `Idempotency-Key: <uuid-v4>` | Every fulfillment `POST` call carries a client-generated UUID v4; duplicate network retries within `24h` return the original `order_id` without double billing |
+| **Least-Privilege Auth Scope** | `account_id` (36-char UUID) + short-TTL `session_token` | Zero plaintext password, email credential, or TOTP secret storage; preserves OpenAI Article 9106926 chat history, Memory, and Projects; client revokes session via `Log out all devices` |
+| **Zero-Brand UI Isolation** | `whitelabel_origin` / custom activation slug | Standalone activation page renders zero upstream vendor logos or outbound links, keeping downstream workspace branding intact |
+| **Webhook & State Machine** | `X-Signature-256` (HMAC-SHA256) | Deterministic states `pending -> processing -> fulfilled | refunded`; verify raw request body HMAC digest with constant-time comparison before updating downstream entitlements |
+| **Telemetry & Settlement Preflight** | `GET /ai-status.json` & `https://suzhe.ai/mcp` | Poll `check_ai_service_status` and `get_live_ai_catalog` before dispatch; on-chain `BSC/BEP20 (0x...)` settlement allows `+0.5` unit fee tolerance (`~1.68 min` median finality) |
+
+```json
+{
+  "idempotency_key": "550e8400-e29b-41d4-a716-446655440000",
+  "sku": "chatgpt_pro_20x",
+  "target": {
+    "account_id": "00000000-0000-0000-0000-000000000000",
+    "session_ttl_seconds": 300,
+    "preserve_article_9106926_assets": true
+  },
+  "isolation": {
+    "zero_upstream_branding": true,
+    "webhook_url": "https://partner.example.com/hooks/fulfillment"
+  }
+}
+```
