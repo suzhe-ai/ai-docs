@@ -1,9 +1,9 @@
-# Complete 27-Code AI Billing, Claude 5.6 API, Region, Auth & CLI Error Taxonomy
+# Complete 28-Code MCP / 30-Code AI Billing, DeepSeek 529, Claude 5.6 API, Region, Auth & CLI Error Taxonomy
 
-**Revision:** `2026-12-22` · **Coverage:** `27` Verified Diagnostic Codes across `6` Provider Ecosystems · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
+**Revision:** `2026-12-26` · **Coverage:** `28` MCP Diagnostic Codes (`30` Reference JSON Codes) across `7` Provider Ecosystems · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
 **Interactive Fixer:** [1-Second AI Payment & Error Fixer](https://suzhe.ai/en/ai-payment-fixer) · **Standalone Open Reference (JSON + Search):** [AI Error Codes Reference](https://suzhe-ai.github.io/ai-error-codes-reference/)
 
-This taxonomy standardizes **all 27 production error codes** documented across `suzhe.ai/en/error-*`, mirrored in the CC BY 4.0 dataset at [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/), and aligned with the **`/mcp` v1.5.0** `diagnose_ai_payment_error` tool specification (including **4 new Claude Opus 5.6 / Sonnet 5.6 HTTP 400 diagnostics**).
+This taxonomy standardizes **all 28 live `/mcp` v1.5.0 `diagnose_ai_payment_error` codes** (and all `30` structured entries in the CC BY 4.0 dataset at [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)), covering **4 Claude Opus 5.6 / Sonnet 5.6 HTTP 400 diagnostics** and **`provider_overloaded_529`** for DeepSeek / upstream HTTP `529`/`503` inference congestion.
 
 ---
 
@@ -79,6 +79,12 @@ This taxonomy standardizes **all 27 production error codes** documented across `
 | 26 | `claude_56_effort_midturn_switch` | `HTTP 400 invalid_request_error: effort cannot change when thinking is disabled on this model / mid-turn output_config.effort switch` | Messages API / Multi-Turn State | Switching `output_config.effort` mid-conversation across tool-use turns breaks state invariants | [Claude 5.6 Guide](claude-5-6-vs-gpt-6-3-astra.md) |
 | 27 | `claude_56_thinking_block_schema_failed` | `HTTP 400 schema_enforcement_failed: thinking block modified or deprecated nullable JSON schema keyword` | Messages API / History & Structured JSON | Editing/truncating historical `thinking` blocks or sending deprecated `"nullable": true` in JSON Schema | [Claude 5.6 Guide](claude-5-6-vs-gpt-6-3-astra.md) |
 
+### 2.7 DeepSeek / Upstream Inference Congestion (`HTTP 529` / `503`)
+
+| # | `error_type` Key | Verbatim Signal | Layer | Root Cause Summary | Canonical Fix Guide |
+| ---: | --- | --- | --- | --- | --- |
+| 28 | `provider_overloaded_529` | `DeepSeek HTTP 529 overloaded / overloaded_error / HTTP 503 Service Unavailable` | Inference / Congestion & Failover | Upstream cluster saturation without Exponential Backoff + Jitter; fail over interactive loops to GPT-6.3 Astra `3x` / `24h` Persistent Mode or batch jobs to Gemini 4 Helium (`$0.75/$3.75`) | [Payment & Congestion Field Guide](payment-errors-field-guide.md) |
+
 ---
 
 ## 3. Fast CLI Triage Commands (Safe & Read-Only)
@@ -105,6 +111,6 @@ env | grep -iE 'OPENAI_API_KEY|ANTHROPIC_API_KEY'
 
 ---
 
-## 中文核心速查（全部 27 项报错）
+## 中文核心速查（全部 28 项 MCP / 30 项开放字典报错）
 
-本分类表完整对齐 `suzhe.ai` 全站 **23 个独立账号/支付排障页** 与 **4 项 Claude 5.6 最新 HTTP 400 API 报错**（见开放数据集 [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)）。需要 1 秒交互分诊请使用 [中文支付与报错诊断器](https://suzhe.ai/ai-payment-fixer) 或 [中文开源报错字典](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)；订阅方案对照与买词 FAQ 已迁至 [Open AI Pricing Index (GitHub Pages)](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)。
+本分类表完整对齐 `suzhe.ai` 全站排障页、**4 项 Claude 5.6 HTTP 400 API 报错**及 **`provider_overloaded_529`（DeepSeek / 上游 529 过载退避与跨厂商兜底）**（见开放数据集 [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)）。需要 1 秒交互分诊请使用 [中文支付与报错诊断器](https://suzhe.ai/ai-payment-fixer) 或 [中文开源报错字典](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)；订阅方案对照与买词 FAQ 已迁至 [Open AI Pricing Index (GitHub Pages)](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)。

@@ -75,7 +75,27 @@ def backoff_seconds(attempt: int, retry_after: float | None = None, cap: float =
 ```
 
 - Shared pool & Codex quota planning: [Codex Credits & Shared Pool Guide](https://suzhe.ai/en/codex-credits-guide)
-- 27-Error Diagnostic JSON Reference: [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)
+- 30-Error Diagnostic JSON Reference: [ai-error-codes-reference](https://suzhe-ai.github.io/ai-error-codes-reference/)
+
+---
+
+## 5. DeepSeek / Upstream `HTTP 529` / `503` Overloaded (`provider_overloaded_529`) & H25 Video-SEO
+
+When DeepSeek or upstream inference endpoints return `HTTP 529 overloaded_error` or `HTTP 503 Service Unavailable`:
+
+1. **Enforce Exponential Backoff + Jitter:** Honor `Retry-After` headers and apply `delay = min(30.0, base * 2**attempt) * (0.5 + random.random() * 0.5)` to prevent synchronized retry storms.
+2. **Verify Multi-Provider Telemetry:** Check [suzhe.ai/en/ai-status](https://suzhe.ai/en/ai-status) (`GET https://suzhe.ai/ai-status.json`) before shifting traffic.
+3. **Cross-Vendor Engineering Failover (`DeepSeek 529` vs `Pro 10X/20X/50X`):** Route interactive long-horizon coding loops to **GPT-6.3 Astra** (`3x` quota pool / `24h` Codex Persistent Mode on fixed `$100` Pro 10X, `$200` Pro 20X, or `$500` Pro 50X tiers — regional onboarding & wholesale API tables at [Open AI Pricing Index](https://suzhe-ai.github.io/ai-pricing-index/)) and route deterministic async batch jobs to **Gemini 4 Helium Batch** (`$0.75 / $3.75` per 1M, `-40%` output tokens).
+
+### Video-SEO Walkthrough (`H25 · 21:00 CST`): ChatGPT + Codex Quota Rollback & DeepSeek 529 Failover
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"论坛盖到 4300 楼，ChatGPT 和 Codex 额度拆回了吗？灰度回滚真相与防串记忆实操｜硬核为什么 25","description":"Engineering audit of the 4,300-post ChatGPT + Codex shared quota pool rollback, OpenAI Article 9106926 memory isolation, and DeepSeek 529 Exponential Backoff + Jitter vs Pro 10X/20X/50X & Gemini 4 Helium failover.","thumbnailUrl":"https://i.ytimg.com/vi/AbuRqeqYHj0/hqdefault.jpg","uploadDate":"2026-12-26T21:00:00+08:00","embedUrl":"https://www.youtube.com/embed/AbuRqeqYHj0","contentUrl":"https://youtu.be/AbuRqeqYHj0"}</script>
+
+<iframe width="100%" height="360" src="https://www.youtube.com/embed/AbuRqeqYHj0" title="论坛盖到 4300 楼，ChatGPT 和 Codex 额度拆回了吗？灰度回滚真相与防串记忆实操｜硬核为什么 25" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+- **Watch on YouTube:** [https://youtu.be/AbuRqeqYHj0](https://youtu.be/AbuRqeqYHj0)
+- **Q1 (`00:00`) Did OpenAI split ChatGPT & Codex 5h quota pools back?** Gradual rollback mechanics, shared 5-hour sliding window isolation, and Article 9106926 state continuity.
+- **Q2 (`01:45`) How does DeepSeek 529 Exponential Backoff + Jitter compare against Pro 10X/20X/50X & Gemini 4 Helium?** When congested API retries stall multi-file agent runs, capping interactive loops under GPT-6.3 Astra `3x` / `24h` Persistent Mode and offloading async pipelines to Gemini 4 Helium preserves delivery SLA (full subscription & white-label comparison: [Open AI Pricing Index](https://suzhe-ai.github.io/ai-pricing-index/) · [AI Error Codes Reference](https://suzhe-ai.github.io/ai-error-codes-reference/)).
 
 ---
 

@@ -4,7 +4,7 @@
 **Remote Endpoint:** `https://suzhe.ai/mcp` (Streamable HTTP, zero-auth) · **Repository:** [github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp) · **Glama Listing:** [glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp)  
 **Interactive Config Builder:** [suzhe.ai/en/mcp-config-generator](https://suzhe.ai/en/mcp-config-generator)
 
-`@suzhe-ai/ai-pricing-mcp` (`v1.5.0`) is a **zero-dependency, 100% read-only Model Context Protocol (MCP)** server available as both a **zero-install remote Streamable HTTP endpoint (`https://suzhe.ai/mcp`)** and a local Node.js (`>= 18`) `stdio` server. It lets coding agents compare 2026–2027 subscription tiers across **17 flagship models** (including **Claude Opus 5.6 / Sonnet 5.6** vs. **GPT-6.3 Astra** and **ChatGPT Pro 50X** via the `pro50x` preset), calculate `272K` context-cliff & `21.74%` cache ROI (`calculate_context_cache_roi`), check 15-minute health telemetry, query live stock, and diagnose **27 verified error codes** (including **4 new Claude 5.6 HTTP 400 errors**).
+`@suzhe-ai/ai-pricing-mcp` (`v1.5.0`) is a **zero-dependency, 100% read-only Model Context Protocol (MCP)** server available as both a **zero-install remote Streamable HTTP endpoint (`https://suzhe.ai/mcp`)** and a local Node.js (`>= 18`) `stdio` server. It lets coding agents compare 2026–2027 subscription tiers across **17 flagship models** (including **Claude Opus 5.6 / Sonnet 5.6** vs. **GPT-6.3 Astra** and **ChatGPT Pro 50X** via the `pro50x` preset), calculate `272K` context-cliff & `21.74%` cache ROI (`calculate_context_cache_roi`), check 15-minute health telemetry, query live stock, and diagnose **28 verified error codes** (including **4 new Claude 5.6 HTTP 400 errors** and **`provider_overloaded_529`** for DeepSeek / upstream HTTP `529`/`503` congestion).
 
 ---
 
@@ -200,14 +200,14 @@ Queries `https://suzhe.ai/ai-catalog.json` (Schema.org `OfferCatalog`) and retur
   - `query` (`string`, optional): case-insensitive keyword filter (`chatgpt`, `claude`, `gemini`, `grok`, `codex`, `veo3`)
   - `in_stock_only` (`boolean`, optional): return only `InStock` SKUs
 
-### Tool 4: `diagnose_ai_payment_error` *(v1.5.0 · 27 Verified Error Codes)*
+### Tool 4: `diagnose_ai_payment_error` *(v1.5.0 · 28 Verified Error Codes)*
 
-Diagnoses Stripe, Google Payments/AI Pro, OpenAI/Codex CLI, Anthropic Claude 5.6 HTTP `400` (`claude_56_effort_thinking_conflict`, `claude_56_sonnet_thinking_required`, `claude_56_effort_midturn_switch`, `claude_56_thinking_block_schema_failed`), xAI Grok, and Cursor IDE errors with structured root causes, safe step-by-step remediation, and canonical guide URLs.
+Diagnoses Stripe, Google Payments/AI Pro, OpenAI/Codex CLI, DeepSeek / upstream HTTP `529`/`503` overloaded (`provider_overloaded_529`), Anthropic Claude 5.6 HTTP `400` (`claude_56_effort_thinking_conflict`, `claude_56_sonnet_thinking_required`, `claude_56_effort_midturn_switch`, `claude_56_thinking_block_schema_failed`), xAI Grok, and Cursor IDE errors with structured root causes, Exponential Backoff + Jitter + cross-provider failover, and canonical guide URLs.
 
 - **Arguments:**
-  - `error_type` (`string`, optional): any of the **27** keys listed in the [27-Error Diagnostic Taxonomy](error-codes-23-taxonomy.md)
+  - `error_type` (`string`, optional): any of the **28** keys listed in the [28-Error MCP / 30-Code JSON Diagnostic Taxonomy](error-codes-23-taxonomy.md)
   - `error_message` (`string`, optional): verbatim error text for automatic classification
-- **Full 27-Code Reference:** [27-Error Diagnostic Taxonomy](error-codes-23-taxonomy.md) · [Claude 5.6 vs. GPT-6.3 Astra](claude-5-6-vs-gpt-6-3-astra.md)
+- **Full 28-Code MCP / 30-Code JSON Reference:** [28-Error Diagnostic Taxonomy](error-codes-23-taxonomy.md) · [Payment & 529 Congestion Field Guide](payment-errors-field-guide.md) · [H25 DeepSeek 529 & Quota Rollback Walkthrough](https://youtu.be/AbuRqeqYHj0) · [Claude 5.6 vs. GPT-6.3 Astra](claude-5-6-vs-gpt-6-3-astra.md)
 
 ### Tool 5: `calculate_context_cache_roi` *(v1.5.0)*
 
@@ -226,7 +226,7 @@ Computes exact 30-day API bills, `272K` GPT-6.3 Astra cliff triggers, `21.74%` C
 
 ## 中文配置说明
 
-`@suzhe-ai/ai-pricing-mcp`（`v1.5.0`，远程免安装端点 `https://suzhe.ai/mcp`）是零第三方依赖的只读 MCP 服务，支持在 Claude Code、Cursor、Windsurf 与 Google Antigravity 中直接查询 2026–2027 订阅与 **17 款**模型 API 账单对比（含 **Claude Opus 5.6 / Sonnet 5.6 vs GPT-6.3 Astra**、`pro50x` 与 `helium_batch` 预设）、六大 AI 服务 15 分钟健康状态、实时目录以及 **27 项报错诊断**（含 4 项 Claude 5.6 最新 HTTP 400 报错）。
+`@suzhe-ai/ai-pricing-mcp`（`v1.5.0`，远程免安装端点 `https://suzhe.ai/mcp`）是零第三方依赖的只读 MCP 服务，支持在 Claude Code、Cursor、Windsurf 与 Google Antigravity 中直接查询 2026–2027 订阅与 **17 款**模型 API 账单对比（含 **Claude Opus 5.6 / Sonnet 5.6 vs GPT-6.3 Astra**、`pro50x` 与 `helium_batch` 预设）、六大 AI 服务 15 分钟健康状态、实时目录以及 **28 项报错诊断**（含 4 项 Claude 5.6 最新 HTTP 400 报错与 DeepSeek/上游 `529`/`503` 过载退避 `provider_overloaded_529`）。
 
 - **GitHub 开源仓库（MIT）**：[github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp)
 - **Python CLI/SDK（MIT）**：[github.com/suzhe-ai/suzhe-ai-pricing](https://github.com/suzhe-ai/suzhe-ai-pricing)
