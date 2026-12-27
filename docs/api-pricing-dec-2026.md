@@ -1,6 +1,6 @@
 # December 2026 Authoritative AI API Pricing & Prompt Cache Economics
 
-**Verified Revision:** `2026-12-26` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · **Entity Backing:** `631.6k★` ([`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)) · **Official MCP Registry:** [`io.github.suzhe-ai/ai-pricing-mcp` `v1.5.0`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)  
+**Verified Revision:** `2026-12-27` · **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · **Entity Backing:** `631.6k★` ([`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)) · **Official MCP Registry:** [`io.github.suzhe-ai/ai-pricing-mcp` `v1.5.0`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)  
 **Open Source & Benchmark Links:** [Open AI Pricing Index (CC BY 4.0)](https://suzhe-ai.github.io/ai-pricing-index/) · [6-Column Buying Matrix](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html) · [Claude 5.6 vs. GPT-6.3 Astra](claude-5-6-vs-gpt-6-3-astra.md) · [MCP Server Guide](mcp-server-guide.md)
 
 !!! note "Subscription Comparisons Migrated"
@@ -112,9 +112,13 @@ Comparing **120 daily calls** (`3,600` calls/month), **3,000 raw output tokens/c
 
 ---
 
-## 4. Programmatic Query via Remote MCP (`v1.4.0` Spec)
+## 4. Programmatic Query via Remote MCP (`v1.5.0` Spec)
 
-Compute exact 30-day bills—including automatic `>272K` cliff flags and `<21.74%` negative cache ROI alerts—directly from Claude Code, Cursor, Windsurf, or Antigravity via `calculate_context_cache_roi` on `https://suzhe.ai/mcp`:
+Connect Claude Code in one command or call `calculate_context_cache_roi` over Streamable HTTP (`https://suzhe.ai/mcp`) to flag `>272K` cliff jumps (`$8/$40` -> `$16/$80`) and `<21.74%` negative cache ROI automatically:
+
+```bash
+claude mcp add --transport http suzhe-ai-pricing https://suzhe.ai/mcp
+```
 
 ```json
 {

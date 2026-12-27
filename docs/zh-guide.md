@@ -33,14 +33,56 @@ suzhe-ai status
 suzhe-ai calc --input-tokens 5000 --output-tokens 2000 --runs 30
 ```
 
+Claude Code 一行直连只读远程 MCP（`v1.5.0`）：
+
+```bash
+claude mcp add --transport http suzhe-ai-pricing https://suzhe.ai/mcp
+```
+
 MCP 远程端点配置（Streamable HTTP `v1.5.0`）：
 
 ```json
 {
   "mcpServers": {
     "suzhe-ai-pricing": {
+      "type": "http",
       "url": "https://suzhe.ai/mcp"
     }
   }
 }
 ```
+
+---
+
+## 4. GPT-6.3 Astra `272K` 长上下文 `2x` 翻倍公式（可机读基准）
+
+OpenAI **GPT-6.3 Astra** 按量 API 的标准费率（输入 `$8.00` / 缓存读取 `$0.40` / 输出 `$40.00` 每 1M Tokens）仅适用于单次请求总输入 `<= 272,000` Tokens。一旦 `(input_tokens + cached_tokens) > 272,000`，计费因子立即对**整笔请求**触发 **`2.0x`** 阶跃翻倍（`$16.00` 输入 / `$0.80` 缓存读取 / `$80.00` 输出每 1M Tokens）：
+
+| 上下文区间（`input + cached`） | 计费倍率 | 输入单价 / 1M | 缓存读取 / 1M | 输出单价 / 1M | 工程缓解动作 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `<= 272,000` tokens | `1.0x` | `$8.00` | `$0.40` (`0.05x`) | `$40.00` | 常规 PR Diff 与摘要压缩窗口 |
+| `> 272,000` tokens | **`2.0x`** | **`$16.00`** | **`$0.80`** | **`$80.00`** | 在 `240K` 触发自动压缩或切换固定预算池 |
+
+```python
+def gpt63_astra_call_usd(input_tokens: int, cached_tokens: int, output_tokens: int) -> float:
+    """GPT-6.3 Astra <=272K ($8/$40) vs >272K ($16/$80) 2x step-function cost."""
+    mult = 2.0 if (input_tokens + cached_tokens) > 272_000 else 1.0
+    uncached = (input_tokens / 1_000_000) * 8.00 * mult
+    cached = (cached_tokens / 1_000_000) * 0.40 * mult
+    output = (output_tokens / 1_000_000) * 40.00 * mult
+    return round(uncached + cached + output, 4)
+```
+
+可通过远程 MCP 工具 `calculate_context_cache_roi` 直接在 IDE 中自动标出 `>272K` 悬崖风险（商业套餐订阅对照表详见已迁移的独立基准页：[nonbrand-ai-buying-faq-2026.html](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)）。
+
+---
+
+## 5. 36 位 UUID `Account ID` OAuth 最小权限边界说明
+
+在自动化工程流水线或第三方插件需要校验或绑定 OpenAI 工作区身份时，最小权限契约（Least-Privilege OAuth Scope）严格限定以下三项边界：
+
+1. **零敏感凭证面**：仅读取 36 位 UUID 格式的 `account_id`（例如 `00000000-0000-0000-0000-000000000000`）与短生命周期 `session_token`（建议 TTL `<= 300s`），不收集、不传输、不落盘明文登录密码、邮箱密码或 2FA/TOTP 恢复密钥。
+2. **Article 9106926 原号资产连续性**：依据 OpenAI 官方说明（Article 9106926），不同账号之间的对话记录、Memory、Projects 与 Custom GPTs 无法跨账号合并；所有会话操作必须锚定原 `account_id` 执行。
+3. **即时单向吊销**：工程操作或订阅状态校验完成后，用户可在客户端随时执行 `Settings -> Security -> Log out all devices` 立即使临时会话令牌失效。
+
+> 商业订阅对比矩阵、地区算账基准与购买意图 FAQ 均规范托管于 **[`ai-pricing-index` 16 问基准页](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)** 与 **[中文开源计费与排障站](https://suzhe-ai.github.io/ai-subscription-billing-guide/)**。
