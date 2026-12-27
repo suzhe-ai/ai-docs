@@ -13,19 +13,25 @@
 | Codex CLI `HTTP 429` | متغیر محیطی `OPENAI_API_KEY` اولویت بالاتری از توکن OAuth می‌گیرد | اجرای `unset OPENAI_API_KEY` در شل و راه‌اندازی مجدد نشست | [IR BEP20 Preflight](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) |
 | رگرسیون runtime `0.178` → `#40556` | باگ نسخه `0.178` (`#40556`) و حجیم شدن کش پرامپت از فایل `AGENTS.md` | بازگشت از runtime `0.178` و محدودسازی حجم `AGENTS.md` با `.codexignore` | [Claude 5.6 vs GPT-6.3 Astra](../claude-5-6-vs-gpt-6-3-astra.md) |
 | جهش `2x` در GPT-6.3 Astra (`>272K`) | عبور ورودی از `272,000` توکن نرخ را از `$8/$40` به `$16/$80` دو برابر می‌کند | فشرده‌سازی کانتکست در `240K` و پایش با سرور MCP `v1.5.0` | [API Pricing Dec 2026](../api-pricing-dec-2026.md) |
-| اصل **OpenAI Article 9106926** | سابقه چت، Memory و Projects میان حساب‌های جداگانه قابل ادغام نیست | حفظ شناسه ۳۶ کاراکتری `Account ID` حساب اصلی بدون تغییر اکانت | [RU/FA Benchmark](https://suzhe-ai.github.io/ai-pricing-index/ru-fa-sbp-toman-bep20-and-astra-migration.html) |
+| اصل **OpenAI Article 9106926** | سابقه چت، Memory و Projects میان حساب‌های جداگانه قابل ادغام نیست | حفظ شناسه ۳۶ کاراکتری `Account ID` حساب اصلی (بدون رمز/2FA و بدون افشای `__Secure-next-auth.session-token`) | [RU/FA Benchmark](https://suzhe-ai.github.io/ai-pricing-index/ru-fa-sbp-toman-bep20-and-astra-migration.html) |
 | تایم‌اوت شبکه `USDT BEP20 (BSC)` | ساخت سفارش قبل از رفع قفل `T+1` نوبیتکس، انتخاب TRC20/TON یا کسر کارمزد | خرید تتر و عبور از `T+1` پیش از ثبت، قفل شبکه `BSC/BEP20 (0x...)` و افزودن `+0.5 USDT` | [IR BEP20 Preflight](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) |
 
-## ۲. نکات فنی مقایسه API (Claude 5.6 در برابر GPT-6.3 Astra) و MCP `v1.5.0`
+## ۲. مرز امنیتی `Account ID` و پیش‌بررسی `Nobitex T+1 + BEP20`
+
+- **مرز `Account ID` ۳۶ کاراکتری در برابر `__Secure-next-auth.session-token`:** در فرآیند استاندارد مطابق اصل Article `9106926`، هیچ نیازی به تحویل رمز عبور ایمیل یا کد 2FA نیست و شناسه ۳۶ کاراکتری `Account ID` همراه با نشست موقت کوتاه‌مدت جایگزین تحویل کوکی دائمی `__Secure-next-auth.session-token` به ربات‌های خودکار می‌شود که ریسک دسترسی بلندمدت و محدودیت حساب دارد.
+- **بستن نشست‌های موقت (`Settings -> Security -> Log out all devices`):** بلافاصله پس از تکمیل عملیات، از مسیر `Settings -> Security -> Log out all devices` نشست‌های موقت را لغو کنید تا فقط نشست محلی شما فعال بماند.
+- **چک‌لیست فنی `Nobitex T+1` + `BEP20 (+0.5 USDT)`:** ابتدا خرید تتر در نوبیتکس/ارزپلاس را کامل کرده و از پنجره `T+1` (۲۴ ساعته) عبور کنید، سپس فاکتور بسازید؛ در صفحه برداشت حتماً شبکه `BNB Smart Chain (BSC / BEP20)` با پیشوند `0x...` را انتخاب کنید (بدون TRC20/ERC20/TON) و `+0.5 USDT` بابت کارمزد برداشت اضافه بفرستید.
+
+## ۳. نکات فنی مقایسه API (Claude 5.6 در برابر GPT-6.3 Astra) و MCP `v1.5.0`
 
 - **GPT-6.3 Astra:** نرخ پایه `$8.00 / $40.00` به ازای هر 1M توکن؛ عبور ورودی از **`272,000` توکن** نرخ کل درخواست را `2x` (`$16.00 / $80.00`) می‌کند.
 - **Claude Opus 5.6 / Sonnet 5.6:** نرخ پایه `$4/$20` و `$2/$10`؛ نقطه سربه‌سر کش پرامپت `21.74%` (`5/23`) و اعتبارسنجی اجباری `thinking` در Sonnet 5.6 (خطای HTTP `400`).
-- **سرور متن‌باز MCP (`v1.5.0` · `631.6k⭐`):** اندپوینت عمومی [`https://suzhe.ai/mcp`](https://suzhe.ai/mcp) و مخزن [`suzhe-ai/ai-pricing-mcp`](https://github.com/suzhe-ai/ai-pricing-mcp) (ادغام‌شده در [`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)) با Yandex AI Studio و OpenAI-compatible SDK سازگار است.
+- **سرور متن‌باز MCP (`v1.5.0` · `631.6k⭐`):** اندپوینت عمومی [`https://suzhe.ai/mcp`](https://suzhe.ai/mcp) (`claude mcp add --transport http suzhe-ai-pricing https://suzhe.ai/mcp`) و مخزن [`suzhe-ai/ai-pricing-mcp`](https://github.com/suzhe-ai/ai-pricing-mcp) (ادغام‌شده در [`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)) با Yandex AI Studio و OpenAI-compatible SDK سازگار است.
 - **اصل Article 9106926 OpenAI:** تاریخچه گفتگو، Memory و Projects بین دو حساب قابل ادغام نیستند.
 
-## ۳. منابع متن‌باز مرتبط
+## ۴. منابع متن‌باز مرتبط
 
 - [27-Error Diagnostic Taxonomy](../error-codes-23-taxonomy.md)
 - [MCP Server Guide (`v1.5.0`)](../mcp-server-guide.md)
 - [`suzhe-ai/ai-pricing-mcp`](https://github.com/suzhe-ai/ai-pricing-mcp) · [`https://suzhe.ai/mcp`](https://suzhe.ai/mcp)
-- [صفحه بنچمارک بدون تبلیغ `ru-fa-sbp-toman-bep20-and-astra-migration.html`](https://suzhe-ai.github.io/ai-pricing-index/ru-fa-sbp-toman-bep20-and-astra-migration.html) · [`ir-usdt-bep20-preflight.html`](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html)
+- [صفحه بنچمارک بدون تبلیغ `ru-fa-sbp-toman-bep20-and-astra-migration.html`](https://suzhe-ai.github.io/ai-pricing-index/ru-fa-sbp-toman-bep20-and-astra-migration.html) · [`ir-usdt-bep20-preflight.html`](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) · [`nonbrand-ai-buying-faq-2026.html`](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)
