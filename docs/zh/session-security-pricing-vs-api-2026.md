@@ -14,6 +14,8 @@
    - 核对 `Settings -> Subscription` 的订阅周期与权限状态；
    - 复核 `Settings -> Security -> Active Sessions` 仅保留个人常用设备。
 
+3. **白标编排与幂等 REST API 边界**：自动化交付接口在 `POST` 请求头携带 `Idempotency-Key`（`UUIDv4` 或确定性 `SHA-256`）防重试重复执行；并在 `240K` Tokens 前触发压缩规避 `>272K` `2x` 阶跃，面对上游 `HTTP 529 overloaded_error` / `503` 执行指数退避加全抖动（详见 [White-Label Fulfillment & Orchestration REST API Spec](../live-json-apis.md#7-white-label-fulfillment-orchestration-rest-api-technical-specification)）。
+
 ---
 
 ## 2. 按量 API `272K` 翻倍悬崖算账（GPT-6.3 Astra & Claude 5.6）

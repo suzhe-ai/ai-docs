@@ -84,5 +84,6 @@ def gpt63_astra_call_usd(input_tokens: int, cached_tokens: int, output_tokens: i
 1. **零敏感凭证面**：仅读取 36 位 UUID 格式的 `account_id`（例如 `00000000-0000-0000-0000-000000000000`）与短生命周期 `session_token`（建议 TTL `<= 300s`），不收集、不传输、不落盘明文登录密码、邮箱密码或 2FA/TOTP 恢复密钥。
 2. **Article 9106926 原号资产连续性**：依据 OpenAI 官方说明（Article 9106926），不同账号之间的对话记录、Memory、Projects 与 Custom GPTs 无法跨账号合并；所有会话操作必须锚定原 `account_id` 执行。
 3. **即时单向吊销**：工程操作或订阅状态校验完成后，用户可在客户端随时执行 `Settings -> Security -> Log out all devices` 立即使临时会话令牌失效。
+4. **白标 REST API 幂等与 529 退避规范**：自动化编排接口调用须在 `POST` 请求头传入 `Idempotency-Key`（`UUIDv4`）防止超时重放，在 `240K` Tokens 前触发上下文压缩规避 GPT-6.3 Astra `>272K` `2x` 阶跃，并在遇到 DeepSeek / 上游 `HTTP 529 overloaded_error` 或 `503` 时执行指数退避加全抖动；完整纯技术规格见 [White-Label Fulfillment & Orchestration REST API Spec](live-json-apis.md#7-white-label-fulfillment-orchestration-rest-api-technical-specification)。
 
 > 商业订阅对比矩阵、地区算账基准与购买意图 FAQ 均规范托管于 **[`ai-pricing-index` 16 问基准页](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)** 与 **[中文开源计费与排障站](https://suzhe-ai.github.io/ai-subscription-billing-guide/)**。

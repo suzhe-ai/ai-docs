@@ -11,7 +11,8 @@
 | **پروتکل pre-3DS و Stripe** | `card_not_supported` (`MCC 5734/7372`)، `incorrect_zip` (`AVS`)، `24–72h velocity lock` | توقف ارسال تکراری پس از خطای BIN یا AVS برای پیشگیری از قفل ۲۴ تا ۷۲ ساعته | [27-Error Diagnostic Taxonomy](../error-codes-23-taxonomy.md) |
 | **کنسول و محیط Codex CLI** | `HTTP 429 insufficient_quota` و رگرسیون `0.178 → #40556` | اجرای `unset OPENAI_API_KEY` برای جلوگیری از تداخل OAuth و بررسی نسخه runtime | [MCP Server Guide (`v1.5.0`)](../mcp-server-guide.md) |
 | **اقتصاد توکن GPT-6.3 Astra** | جهش `2x` بالای `272,000` توکن ورودی (`$8/$40` → `$16/$80`) | فراخوانی ماشین‌حساب متن‌باز در آستانه `240K` توکن | [API Pricing Dec 2026](../api-pricing-dec-2026.md) |
-| **جداسازی حساب (Article 9106926)** | عدم امکان انتقال Memory و Projects بین اکانت‌ها | همبسته‌سازی نشست فقط با شناسه ۳۶ کاراکتری `Account ID` | [IR BEP20 Preflight](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) |
+| **جداسازی حساب (Article 9106926)** | عدم امکان انتقال Memory و Projects بین اکانت‌ها | همبسته‌سازی نشست فقط با شناسه ۳۶ کاراکتری `Account ID` + `session_token` کوتاه‌مدت بدون رمز عبور و اجرای `Log out all devices` | [IR BEP20 Preflight](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) |
+| **ایدمپوتنسی REST API و خطای `529`** | تکرار درخواست در تایم‌اوت یا `HTTP 529 overloaded_error` | ارسال هدر `Idempotency-Key` (`UUIDv4`) و اجرای Exponential Backoff + Full Jitter در خطای `529`/`503` | [Live JSON & REST API Spec](../live-json-apis.md#7-white-label-fulfillment-orchestration-rest-api-technical-specification) |
 | **تراکنش شبکه BSC (`BEP20`)** | قفل `T+1` صرافی، ارسال اشتباه `TRC20/TON` یا کسر کارمزد شبکه | آماده‌سازی موجودی پس از `T+1`، انتخاب آدرس `0x...` (`BEP20`) و بافر `+0.5 USDT` | [RU/FA Benchmark](https://suzhe-ai.github.io/ai-pricing-index/ru-fa-sbp-toman-bep20-and-astra-migration.html) |
 
 ## ۲. سازگاری MCP (`v1.5.0`) با Yandex AI Studio / OpenAI SDK و منابع متن‌باز

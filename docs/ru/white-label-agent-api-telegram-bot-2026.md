@@ -12,7 +12,8 @@
 | **Расчёт сети `BSC/BEP20`** | Выбор `TRC20/TON`, `T+1` холд биржи или удержание комиссии вывода | Использовать адрес `0x...` (`BEP20`), завершить `T+1` до старта таймера и заложить буфер `+0.5 USDT` | [RU/FA BEP20 Benchmark](https://suzhe-ai.github.io/ai-pricing-index/ru-fa-sbp-toman-bep20-and-astra-migration.html) |
 | **CLI / Agent Runtime** | `HTTP 429` (`OPENAI_API_KEY` override) и регрессия `0.178 → #40556` | Сбросить `unset OPENAI_API_KEY`; привязать CLI к версии без `#40556` | [MCP Server Guide (`v1.5.0`)](../mcp-server-guide.md) |
 | **Контекст GPT-6.3 Astra** | Скачок стоимости `2x` при `>272K` входных токенов (`$8/$40` → `$16/$80`) | Автоматически сжимать контекст на `240K` и отслеживать порог через JSON API | [Live JSON APIs](../live-json-apis.md) |
-| **Граница учётной записи** | OpenAI **Article 9106926** (невозможность слияния истории) | Идентифицировать сессию только по 36-символьному `Account ID` без передачи пароля | [IR BEP20 Preflight](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) |
+| **Граница учётной записи** | OpenAI **Article 9106926** (невозможность слияния истории) | Идентифицировать сессию только по 36-символьному `Account ID` + короткому `session_token` без передачи пароля; вызывать `Log out all devices` после завершения | [IR BEP20 Preflight](https://suzhe-ai.github.io/ai-pricing-index/ir-usdt-bep20-preflight.html) |
+| **Идемпотентность REST API и `529`** | Повторная отправка при таймауте или `HTTP 529 overloaded_error` | Передавать заголовок `Idempotency-Key` (`UUIDv4`) и применять Exponential Backoff + Full Jitter при `529`/`503` | [Live JSON & REST API Spec](../live-json-apis.md#7-white-label-fulfillment-orchestration-rest-api-technical-specification) |
 
 ## 2. Совместимость с Yandex AI Studio, OpenAI SDK и открытые инструменты
 

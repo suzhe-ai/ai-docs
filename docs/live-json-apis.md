@@ -133,7 +133,39 @@ suzhe-ai qa --lang en
 
 ---
 
-## 7. Related Open-Source Datasets & Diagnostic Portals
+## 7. White-Label Fulfillment & Orchestration REST API Technical Specification
+
+For developers building custom portals, automation bots, or multi-tenant IDE workflows, any stateful fulfillment or session-orchestration REST integration should enforce these four deterministic engineering boundaries:
+
+| Control Plane Layer | Required Specification | Failure Mode Prevented |
+| --- | --- | --- |
+| **Request Idempotency** | Supply `Idempotency-Key` (`UUIDv4` or deterministic `SHA-256` of `(account_id, plan_tier, cycle_window)`) on all `POST` provisioning calls | Duplicate execution across network timeouts, `HTTP 409/429`, or `HTTP 503` webhook retries |
+| **Least-Privilege Identity Scope** | Pass only the 36-character UUID `account_id` + short-lived `session_token` (`TTL <= 300s`); never collect passwords, email credentials, or 2FA secrets | Long-lived credential leakage; preserves OpenAI **Article 9106926** memory/Projects continuity and enables `Settings -> Security -> Log out all devices` revocation |
+| **272K Context-Cliff Guard** | Trigger pre-emptive history compaction at `240,000` tokens (`input + cached`) before GPT-6.3 Astra hits `>272,000` (`2.0x` multiplier from `$8/$40` to `$16/$80`) | Unbounded token-bill doubling on long-running autonomous coding loops |
+| **DeepSeek / Upstream `529` Backoff** | Apply Exponential Backoff + Full Jitter (`sleep = random(0, min(60, 1.5 * 2**attempt))`) on `HTTP 529 overloaded_error` / `503` with cross-provider failover | Retry storms (`thundering herd`) and task deadlock during peak inference congestion |
+
+```python
+import random
+import time
+import uuid
+
+def build_idempotent_headers(bearer_token: str, idempotency_key: str | None = None) -> dict[str, str]:
+    """Build pure-technical REST headers with deterministic Idempotency-Key support."""
+    return {
+        "Authorization": f"Bearer {bearer_token}",
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotency_key or str(uuid.uuid4()),
+    }
+
+def backoff_with_full_jitter(attempt: int, base: float = 1.5, cap: float = 60.0) -> float:
+    """Return sleep seconds for HTTP 529 overloaded_error / 503 retries."""
+    ceiling = min(cap, base * (2 ** attempt))
+    return round(random.uniform(0.0, ceiling), 3)
+```
+
+---
+
+## 8. Related Open-Source Datasets & Diagnostic Portals
 
 - **Open AI Pricing Index (CC BY 4.0):** [suzhe-ai.github.io/ai-pricing-index/](https://suzhe-ai.github.io/ai-pricing-index/)
 - **27-Error Diagnostic Taxonomy:** [suzhe-ai.github.io/ai-error-codes-reference/](https://suzhe-ai.github.io/ai-error-codes-reference/)
