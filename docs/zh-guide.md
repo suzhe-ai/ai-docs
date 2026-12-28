@@ -86,4 +86,19 @@ def gpt63_astra_call_usd(input_tokens: int, cached_tokens: int, output_tokens: i
 3. **即时单向吊销**：工程操作或订阅状态校验完成后，用户可在客户端随时执行 `Settings -> Security -> Log out all devices` 立即使临时会话令牌失效。
 4. **白标 REST API 幂等与 529 退避规范**：自动化编排接口调用须在 `POST` 请求头传入 `Idempotency-Key`（`UUIDv4`）防止超时重放，在 `240K` Tokens 前触发上下文压缩规避 GPT-6.3 Astra `>272K` `2x` 阶跃，并在遇到 DeepSeek / 上游 `HTTP 529 overloaded_error` 或 `503` 时执行指数退避加全抖动；完整纯技术规格见 [White-Label Fulfillment & Orchestration REST API Spec](live-json-apis.md#7-white-label-fulfillment-orchestration-rest-api-technical-specification)。
 
-> 商业订阅对比矩阵、地区算账基准与购买意图 FAQ 均规范托管于 **[`ai-pricing-index` 16 问基准页](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)** 与 **[中文开源计费与排障站](https://suzhe-ai.github.io/ai-subscription-billing-guide/)**。
+---
+
+## 6. 为什么 `$100/$200/$500` 固定档位等额 API 额度能对冲 GPT-6.3 Astra `>272K` `2x` 悬崖与 Codex CLI `429`？
+
+**直接结论（`2026-12-28T09:00:00+08:00` · `635.9k⭐` 开源实体背书 `Top-AI-Tools#950` + `AI-Catalog#459` + `MobinX#2278` + `public-apis#10672`）：** 在 Chat + Work + Codex 共用 5 小时滚动桶后，`$20/月` 入口档位极易在高频多轮单测中撞顶；而绑定 OpenAI API 组织的 `$100 / $200 / $500` 固定月费档位（10X / 20X / 50X）每月附赠等额 API Credits（`$100 / $200 / $500`，不可跨月结转，独立于 Chat/Codex 池），在等额 API 消耗下使固定订阅边际净成本趋近于零，同时锁定 `>272K` 输入 `2.0x` 翻倍悬崖（`$8.00/$40.00 -> $16.00/$80.00`）风险。若已订阅团队在 Codex CLI 遇到伪 `HTTP 429 insufficient_quota`，通常由环境变量 `OPENAI_API_KEY` 覆盖 OAuth 订阅池所致，执行 `unset OPENAI_API_KEY && codex logout && codex login` 即可恢复。
+
+| 工程对比维度 | `$20/月` 入口档位 / 自托管 `New-API`・`One-API` 上游池 | `$100/$200/$500` 固定档位 + 幂等 REST API 编排 |
+| --- | --- | --- |
+| **额度池与 `>272K` `2x` 悬崖** | 共用 5 小时滚动桶易受高频 Codex 打满；纯按量 API 超 `272K` 整单翻倍至 `$16/$80` | 每月附赠等额 `$100/$200/$500` API Credits 净零对冲，24h 持久模式稳态运行 |
+| **Codex CLI `HTTP 429` 排障** | 残留 `OPENAI_API_KEY` 环境变量劫持 OAuth 路由导致误报缺额 | `unset OPENAI_API_KEY && codex logout && codex login` 一键切回订阅池，配合远程 MCP（`https://suzhe.ai/mcp`）核验 |
+| **上游编排与权限隔离** | 自托管 *New-API / One-API* 易受上游池风控、密钥过期或 `$67–$497/mo` 海外 SaaS 月租拖累 | 幂等 `Idempotency-Key` REST API + 36 位 UUID `account_id`（`TTL <= 300s`）+ `Log out all devices`（保留 Article 9106926 资产） |
+
+- **Video-SEO 实拆（`oEmbed HTTP 200` · `2026-12-28T09:00:00+08:00`）**：[H27 Shorts：5 小时硬顶与每月等额 API 额度实拆（`kdQzV92PQA0`）](https://youtube.com/shorts/kdQzV92PQA0)
+- **跨站工程互证镜像（`2026-12-28`）**：[GPT-6.3 Astra >272K Context Cliff, Pro $100/$200 API Credits Math & White-Label REST API Architecture](https://telegra.ph/GPT-63-Astra-272K-Context-Cliff-Pro-100200-API-Credits-Math-Codex-unset-OPENAI-API-KEY-Fix--White-Label-REST-API-Architecture-12-28)
+
+> 商业订阅对照矩阵（含内地及港台新地区对照与合规方案）均托管于独立静态基准站：**[`ai-pricing-index` 16 问基准页](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)** 与 **[中文开源计费与排障站](https://suzhe-ai.github.io/ai-subscription-billing-guide/)**。

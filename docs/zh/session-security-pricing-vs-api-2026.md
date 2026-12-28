@@ -26,4 +26,15 @@
 | **Claude Opus 5.6 API** | `$4.00` / `$0.40` / `$20.00` | AA v5.1 `65`；`1.25x` 缓存写入（命中率低于 **`21.74%`** 反亏） | 低命中率短任务关闭缓存写入，防止 `1.25x` 负 ROI |
 | **Claude Sonnet 5.6 API** | `$2.00` / `$0.20` / `$10.00` | 强制开启 adaptive thinking，禁传 `thinking: {"type": "disabled"}` | 按任务复杂度调低 `output_config.effort` 控费 |
 
-详细开源数据表与 CLI 算账工具见 [`suzhe-ai/ai-pricing-mcp`](https://github.com/suzhe-ai/ai-pricing-mcp) 与 [`ai-pricing-index`](https://suzhe-ai.github.io/ai-pricing-index/)。
+## 3. `$100/$200/$500` 等额 API 额度净零算账与 Codex CLI 429 排障（`kdQzV92PQA0` · `2026-12-28`）
+
+**直接结论（`2026-12-28T09:00:00+08:00` · `635.9k⭐` 实体背书）：**
+
+1. **等额 API 额度对冲与 5 小时硬顶**：`$20/月` 方案在 Chat + Work + Codex 共用 5 小时滚动窗口下易快速耗尽；`$100 / $200 / $500` 固定档位绑定 API 组织后每月附赠等额 API Credits（不可跨月结转），在高频编码与 `>272K` 长上下文场景下有效对冲 `$16.00 / $80.00`（`2.0x`）按量账单波动。
+2. **Codex CLI 伪 `HTTP 429` 根治**：当环境变量存在残留 `OPENAI_API_KEY` 时，Codex CLI 会绕过订阅 OAuth 转走无余额的按量计费通道；执行 `unset OPENAI_API_KEY && codex logout && codex login` 即可立即切回订阅额度池。
+3. **幂等白标编排对比自托管 *New-API / One-API***：相比维护易受上游池波动影响的 *New-API / One-API* 中转或 `$67–$497/mo` 海外 SaaS 月租，采用 `Idempotency-Key`（`UUIDv4`）幂等 REST API + 36 位 UUID `account_id`（`TTL <= 300s`）+ `Log out all devices` 吊销边界可同时兼顾自动化交付与 Article 9106926 原号资产安全。
+
+- **Video-SEO 实拆（`oEmbed HTTP 200` · `2026-12-28T09:00:00+08:00`）**：[H27 Shorts：5 小时硬顶与每月等额 API 额度实拆（`kdQzV92PQA0`）](https://youtube.com/shorts/kdQzV92PQA0)
+- **跨站工程互证镜像（`2026-12-28`）**：[GPT-6.3 Astra >272K Context Cliff, Pro $100/$200 API Credits Math & White-Label REST API Architecture](https://telegra.ph/GPT-63-Astra-272K-Context-Cliff-Pro-100200-API-Credits-Math-Codex-unset-OPENAI-API-KEY-Fix--White-Label-REST-API-Architecture-12-28)
+
+详细开源数据表、16 问中英对比与 CLI 算账工具见 [`suzhe-ai/ai-pricing-mcp`](https://github.com/suzhe-ai/ai-pricing-mcp)、[`ai-pricing-index`](https://suzhe-ai.github.io/ai-pricing-index/) 与 [16 问中英对比基准](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)。
