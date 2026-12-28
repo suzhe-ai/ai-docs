@@ -1,7 +1,7 @@
 # `@suzhe-ai/ai-pricing-mcp` v1.5.0 — MCP Server Guide
 
 **Package:** `@suzhe-ai/ai-pricing-mcp` · **Version:** `1.5.0` · **MCP Registry ID:** [`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe) · **Citation:** [`CITATION.cff`](https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff)  
-**Entity Backing (`636.3k⭐` OSS Mesh):** [`AIAnytime#1572`](https://github.com/AIAnytime/Awesome-MCP-Servers/pull/1572) · [`cssmagic#262`](https://github.com/cssmagic/Awesome-AI/pull/262) · [`Top-AI-Tools#950`](https://github.com/ghimiresunil/Top-AI-Tools/pull/950) · [`AI-Catalog#459`](https://github.com/mehmetkahya0/AI-Catalog/pull/459) · [`MobinX#2278`](https://github.com/MobinX/awesome-mcp-list/pull/2278) · [`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)  
+**Entity Backing (`638.1k⭐` OSS Mesh):** [`hashgraph-online#985`](https://github.com/hashgraph-online/awesome-codex-plugins/pull/985) · [`AIAnytime#1572`](https://github.com/AIAnytime/Awesome-MCP-Servers/pull/1572) · [`cssmagic#262`](https://github.com/cssmagic/Awesome-AI/pull/262) · [`Top-AI-Tools#950`](https://github.com/ghimiresunil/Top-AI-Tools/pull/950) · [`AI-Catalog#459`](https://github.com/mehmetkahya0/AI-Catalog/pull/459) · [`MobinX#2278`](https://github.com/MobinX/awesome-mcp-list/pull/2278) · [`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)  
 **Remote Endpoint:** `https://suzhe.ai/mcp` (Streamable HTTP, zero-auth) · **Repository:** [github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp) · **Glama Listing:** [glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp)  
 **Interactive Config Builder:** [suzhe.ai/en/mcp-config-generator](https://suzhe.ai/en/mcp-config-generator)
 
@@ -231,6 +231,7 @@ When coding workflows run **GPT-6.3 Astra** (`$8.00 / $40.00` per 1M tokens) pas
 
 ### Verified Video-SEO & Citation Links (`oEmbed HTTP 200` · `+08:00`)
 
+- **H27 16:9 (`2026-12-28T21:00:00+08:00`):** https://youtu.be/kk9rh1zGhcA
 - **H27 Shorts (`2026-12-28T09:00:00+08:00`):** https://youtube.com/shorts/kdQzV92PQA0
 - **H26 16:9 (`2026-12-27T21:00:00+08:00`):** https://youtu.be/Pj1d-PSXnTQ
 - **H26 Shorts (`2026-12-27T09:00:00+08:00`):** https://youtube.com/shorts/t1LoYRaizLc
