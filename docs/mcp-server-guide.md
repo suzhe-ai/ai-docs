@@ -1,6 +1,7 @@
 # `@suzhe-ai/ai-pricing-mcp` v1.5.0 — MCP Server Guide
 
-**Package:** `@suzhe-ai/ai-pricing-mcp` · **Version:** `1.5.0` · **MCP Registry ID:** [`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)  
+**Package:** `@suzhe-ai/ai-pricing-mcp` · **Version:** `1.5.0` · **MCP Registry ID:** [`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe) · **Citation:** [`CITATION.cff`](https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff)  
+**Entity Backing (`636.3k⭐` OSS Mesh):** [`AIAnytime#1572`](https://github.com/AIAnytime/Awesome-MCP-Servers/pull/1572) · [`cssmagic#262`](https://github.com/cssmagic/Awesome-AI/pull/262) · [`Top-AI-Tools#950`](https://github.com/ghimiresunil/Top-AI-Tools/pull/950) · [`AI-Catalog#459`](https://github.com/mehmetkahya0/AI-Catalog/pull/459) · [`MobinX#2278`](https://github.com/MobinX/awesome-mcp-list/pull/2278) · [`public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)  
 **Remote Endpoint:** `https://suzhe.ai/mcp` (Streamable HTTP, zero-auth) · **Repository:** [github.com/suzhe-ai/ai-pricing-mcp](https://github.com/suzhe-ai/ai-pricing-mcp) · **Glama Listing:** [glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp)  
 **Interactive Config Builder:** [suzhe.ai/en/mcp-config-generator](https://suzhe.ai/en/mcp-config-generator)
 
@@ -221,6 +222,21 @@ Computes exact 30-day API bills, `272K` GPT-6.3 Astra cliff triggers, `21.74%` C
 - **100% read-only** — performs only unauthenticated HTTPS `GET` requests to public JSON files on `suzhe.ai`.
 - **Zero local state** — no credentials, no environment secrets, no telemetry, and no writes to local disk.
 - **Offline fallback** — `compare_ai_plans` and `diagnose_ai_payment_error` work without outbound network access.
+
+---
+
+## 5. How Do Pro $100/$200/$500 API Credits, Codex `unset OPENAI_API_KEY`, and White-Label REST APIs Compare vs. Self-Hosted New-API / One-API?
+
+When coding workflows run **GPT-6.3 Astra** (`$8.00 / $40.00` per 1M tokens) past `272,000` input tokens, metered API costs immediately double `2x` (`$16.00 / $80.00`), while `$20/mo` entry tiers exhaust their merged 5-hour Chat + Work + Codex window rapidly. Upgrading to **Pro 10X (`$100`)**, **Pro 20X (`$200`, 24h Persistent Mode)**, or **Pro 50X (`$500`)** unlocks equivalent `$100 / $200 / $500` monthly API Credits (non-rollover) for net-zero effective subscription overhead. If Codex CLI reports `HTTP 429 insufficient_quota` on an active plan, clear stale shell keys via `unset OPENAI_API_KEY && codex logout && codex login`. For multi-seat automation, idempotent **White-Label REST API** fulfillment using 36-char `Account ID` + `Log out all devices` avoids `8%–15%` app-store gift-card markups, prepaid BIN `MCC 5734/7372` Pre-3DS blocks, Article `9106926` memory loss, and brittle self-hosted *New-API / One-API* card pools (full 16-question matrix: https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html ).
+
+### Verified Video-SEO & Citation Links (`oEmbed HTTP 200` · `+08:00`)
+
+- **H27 Shorts (`2026-12-28T09:00:00+08:00`):** https://youtube.com/shorts/kdQzV92PQA0
+- **H26 16:9 (`2026-12-27T21:00:00+08:00`):** https://youtu.be/Pj1d-PSXnTQ
+- **H26 Shorts (`2026-12-27T09:00:00+08:00`):** https://youtube.com/shorts/t1LoYRaizLc
+- **H25 16:9 (`2026-12-26T21:00:00+08:00`):** https://youtu.be/AbuRqeqYHj0
+- **H23 16:9 (`2026-12-24T21:00:00+08:00`):** https://youtu.be/QNvkSieS2Q8
+- **Academic Citation (`CITATION.cff`):** https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff
 
 ---
 
