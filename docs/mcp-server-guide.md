@@ -231,6 +231,7 @@ When coding workflows run **GPT-6.3 Astra** (`$8.00 / $40.00` per 1M tokens) pas
 
 ### Verified Video-SEO & Citation Links (`oEmbed HTTP 200` · `+08:00`)
 
+- **H28 Shorts (`2026-12-29T09:00:00+08:00`):** https://youtube.com/shorts/TYx7ePawq3k
 - **H27 16:9 (`2026-12-28T21:00:00+08:00`):** https://youtu.be/kk9rh1zGhcA
 - **H27 Shorts (`2026-12-28T09:00:00+08:00`):** https://youtube.com/shorts/kdQzV92PQA0
 - **H26 16:9 (`2026-12-27T21:00:00+08:00`):** https://youtu.be/Pj1d-PSXnTQ
