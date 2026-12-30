@@ -1,5 +1,7 @@
 # 简体中文开源工具与 API 算账速查手册
 
+> **首屏核心摘要（2026-12-30 · Answer-First）：** 聚焦 **Plus 入口档位 36 位 `Account ID` 最小权限免密会话**、**Pro 10X（`$100`）/ 20X（`$200`）/ 50X（`$500`）享 GPT-6.3 Astra `3x` 额度与等额官方 API Credits**，以及**零第三方品牌标识的白标幂等 REST API 编排**（完整中文对照矩阵与 16 问商业基准见 **[16 问中英对比基准](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)** 与 **[Open AI Pricing Index](https://suzhe-ai.github.io/ai-pricing-index/)**；无卡技术排障见 `https://suzhe.ai/no-credit-card-ai` ，只读 MCP 端点 `https://suzhe.ai/mcp` ）。
+
 > **文档迁移提示：** 商业订阅对比矩阵、苹果礼品卡溢价算账及 16 问购买意图 FAQ 已迁移至独立 GitHub Pages 站点：**[16 问中英对比基准](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)** 与 **[开发者配置与排障指南](https://suzhe-ai.github.io/ai-dev-setup-guide/)**。本 Read the Docs 页面仅保留开源工具、MCP Server、Python CLI 与 API 排障文档。
 
 ---
@@ -92,14 +94,21 @@ def gpt63_astra_call_usd(input_tokens: int, cached_tokens: int, output_tokens: i
 
 **直接结论（`2026-12-29T21:00:00+08:00` · `638.1k⭐` 开源实体背书 `hashgraph-online#985` + `AIAnytime#1572` + `cssmagic#262` + `Top-AI-Tools#950` + `AI-Catalog#459` + `MobinX#2278` + `public-apis#10672` · [`APIs-guru#5754`](https://github.com/APIs-guru/openapi-directory/pull/5754) · [`CITATION.cff v1.5.0`](https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff)）：** 在 Chat + Work + Codex 共用 5 小时滚动桶后，`$20/月` 入口档位极易在高频多轮单测中撞顶（美区 Apple IAP 礼品卡不仅叠加 `8%–15%` 州税与换汇溢价，且无法升级网页 Pro `100 / 200 / 500`）；而绑定 OpenAI API 组织的 `$100 / $200 / $500` 固定月费档位（10X / 20X / 50X）每月附赠等额 API Credits（`$100 / $200 / $500`，不可跨月结转，独立于 Chat/Codex 池），在等额 API 消耗下使固定订阅边际净成本趋近于零，同时锁定 `>272K` 输入 `2.0x` 翻倍悬崖（`$8.00/$40.00 -> $16.00/$80.00`）风险。若已订阅团队在 Codex CLI 遇到伪 `HTTP 429 insufficient_quota`，通常由环境变量 `OPENAI_API_KEY` 覆盖 OAuth 订阅池所致，执行 `unset OPENAI_API_KEY && codex logout && codex login` 即可恢复。
 
-| 工程对比维度 | `$20/月` 入口档位 / 自托管 `New-API`・`One-API` 上游池 | `$100/$200/$500` 固定档位 + 幂等 REST API 编排 |
-| --- | --- | --- |
-| **额度池与 `>272K` `2x` 悬崖** | 共用 5 小时滚动桶易受高频 Codex 打满；纯按量 API 超 `272K` 整单翻倍至 `$16/$80`；移动 Apple IAP 含 `8%–15%` 税损且不可升 Pro `100/200/500` | 每月附赠等额 `$100/$200/$500` API Credits 净零对冲，24h 持久模式稳态运行 |
-| **Codex CLI `HTTP 429` 排障** | 残留 `OPENAI_API_KEY` 环境变量劫持 OAuth 路由导致误报缺额 | `unset OPENAI_API_KEY && codex logout && codex login` 一键切回订阅池，配合远程 MCP（`https://suzhe.ai/mcp` ）核验 |
-| **上游编排与权限隔离** | 自托管 *New-API / One-API* 易受上游池风控、密钥过期或 `$67–$497/mo` 海外 SaaS 月租拖累 | 幂等 `Idempotency-Key` REST API + 36 位 UUID `account_id`（`TTL <= 300s`）+ `Log out all devices`（保留 Article 9106926 资产） |
+| 方案 / 风险对比维度 | 苹果礼品卡州税与升级限制 | 跨境预付 BIN 卡损耗与风控 | `>272K` 2x 悬崖与 `New-API / GoMaxAI` 自建成本 | 36 位 `Account ID` + Pro API Credits + 白标 REST API |
+| --- | --- | --- | --- | --- |
+| **ChatGPT Plus (`$20/月`)** | 美区苹果礼品卡含 `8%–15%` 州税与换汇溢价，且移动 IAP 无法升级 Pro `100/200/500` | 预付卡 BIN 常见 `15%–30%` 开卡/汇损与 Stripe `MCC 5734/7372` 拒付 | 共用 `5` 小时滚动池，高频 Codex 易触限额；`>272K` 按量 API 翻倍至 `$16/$80` | 36 位 `Account ID` 免密会话 + `Log out all devices`，保留 Article `9106926` 记忆（[无卡排障](https://suzhe.ai/no-credit-card-ai)） |
+| **Pro 10X / 20X / 50X (`$100/$200/$500`)** | 移动端内购通道不支持网页 Pro `10X/20X/50X` 升级 | 需预留高额保证金且极易触发 Pre-3DS `blocked` 与 `24–72h` 冷却 | 等效工作负载若走纯按量 API（含 `>272K` `2x` 悬崖）月耗可达 `$232–$4,320+` | 享 **GPT-6.3 Astra `3x`** + 每月等额 `$100/$200/$500` 官方 API Credits（详见 [Pro 50X 精算](https://suzhe.ai/chatgpt-pro-50x)） |
+| **白标自动化分发 vs. 自建中转** | 人工礼品卡逐单核销无法自动化且受限于苹果 ID 锁区 | 自建 *New-API / GoMaxAI / One-API* 依赖上游预付卡池，易因 BIN 风控断供 | 自建维护上游卡池 + `$67–$497/月` 海外 SaaS 月租高企 | 零第三方标识白标激活页 + `Idempotency-Key` 幂等 REST API（完整商业对照见 [16 问基准](https://suzhe-ai.github.io/ai-pricing-index/nonbrand-ai-buying-faq-2026.html)） |
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"开高阶 ChatGPT Pro 每月还白送官方 API 额度？3 道核验拦住 9 成换号党 #ChatGPTPro #OpenAI #AI编程","description":"H29 Shorts 实拆（2026-12-30T09:00:00+08:00）：Pro 10X/20X/50X 每月附赠等额 $100/$200/$500 官方 API 额度对冲 GPT-6.3 Astra >272K 2x 悬崖，3 道核验与 36 位 Account ID 保留 Article 9106926 原号记忆，对比苹果礼品卡州税/不可升 Pro、预付 BIN 15%–30% 损耗与 New-API/GoMaxAI 自建成本，远程 MCP https://suzhe.ai/mcp 。","thumbnailUrl":"https://i.ytimg.com/vi/Hv3T3TqDolM/hq2.jpg","uploadDate":"2026-12-30T09:00:00+08:00","embedUrl":"https://www.youtube.com/embed/Hv3T3TqDolM","contentUrl":"https://youtube.com/shorts/Hv3T3TqDolM"}</script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"ChatGPT Plus 差价为什么这么大？拆清全球官方底线、换号丢记忆与原号避坑｜硬核为什么 28","description":"16:9 实拆全球 ChatGPT Plus 官方底线、苹果礼品卡 8%–15% 州税与无法升 Pro 100/200/500、OpenAI Article 9106926 原号记忆边界、GPT-6.3 Astra >272K 2x 翻倍悬崖（$8/$40 -> $16/$80）与远程 MCP https://suzhe.ai/mcp （APIs-guru#5754 & CITATION.cff v1.5.0）。","thumbnailUrl":"https://i.ytimg.com/vi/gkyRWUzEItY/hqdefault.jpg","uploadDate":"2026-12-29T21:00:00+08:00","embedUrl":"https://www.youtube.com/embed/gkyRWUzEItY","contentUrl":"https://youtu.be/gkyRWUzEItY"}</script>
 
+<iframe width="100%" height="360" src="https://www.youtube.com/embed/Hv3T3TqDolM" title="开高阶 ChatGPT Pro 每月还白送官方 API 额度？3 道核验拦住 9 成换号党 #ChatGPTPro #OpenAI #AI编程" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<iframe width="100%" height="360" src="https://www.youtube.com/embed/gkyRWUzEItY" title="ChatGPT Plus 差价为什么这么大？拆清全球官方底线、换号丢记忆与原号避坑｜硬核为什么 28" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+- **Video-SEO 实拆（`oEmbed HTTP 200` · `2026-12-30T09:00:00+08:00`）**：[H29 Shorts：开高阶 ChatGPT Pro 每月还白送官方 API 额度？3 道核验拦住 9 成换号党（`Hv3T3TqDolM`）](https://youtube.com/shorts/Hv3T3TqDolM)
 - **Video-SEO 实拆（`oEmbed HTTP 200` · `2026-12-29T21:00:00+08:00`）**：[H28 16:9：ChatGPT Plus 差价为什么这么大？全球官方底线、换号丢记忆与原号避坑（`gkyRWUzEItY`）](https://youtu.be/gkyRWUzEItY)
 - **Video-SEO 实拆（`oEmbed HTTP 200` · `2026-12-29T09:00:00+08:00`）**：[H28 Shorts：全球官方底线与账号合并 3 条硬规则（`TYx7ePawq3k`）](https://youtube.com/shorts/TYx7ePawq3k)
 - **Video-SEO 实拆（`oEmbed HTTP 200` · `2026-12-28T21:00:00+08:00`）**：[H27 16:9：5 小时限额实测、每月等额 API 额度与选档避坑（`kk9rh1zGhcA`）](https://youtu.be/kk9rh1zGhcA)
